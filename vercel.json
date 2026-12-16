@@ -35,6 +35,10 @@
     {
       "source": "/na-designers-x7m2",
       "destination": "/na-designers-x7m2.html"
+    },
+    {
+      "source": "/na-mood-x7m2",
+      "destination": "/na-mood-x7m2/index.html"
     }
   ],
   "redirects": [

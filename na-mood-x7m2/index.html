@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мудборд свадьбы</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;900&family=IBM+Plex+Mono&display=swap" rel="stylesheet"><style>:root{--ink:#111;--paper:#F4EFEA;--line:#d9d2cb;--yes:#CEFF58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Onest',system-ui,sans-serif}
+.mood{padding:clamp(40px,7vw,100px) clamp(16px,3vw,40px)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.mb-head{max-width:900px;margin-bottom:36px}
+.mb-head h1{font-size:clamp(48px,8vw,120px);font-weight:900;letter-spacing:-.06em;line-height:.88;text-transform:uppercase;margin:14px 0 22px}
+.mb-head p{font-size:clamp(18px,1.5vw,22px);line-height:1.3;letter-spacing:-.02em;max-width:46ch}
+.mb-dress{background:var(--ink);color:#fff;padding:clamp(24px,4vw,44px);margin-bottom:28px;display:grid;gap:10px}
+.mb-dress h3{font-size:clamp(30px,4vw,56px);font-weight:900;letter-spacing:-.05em;line-height:.9;text-transform:uppercase;margin:0}
+.mb-dress p{margin:0;font-size:18px}
+.mb-tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;background:var(--paper);padding:10px 0;margin-bottom:20px;border-bottom:3px solid var(--ink)}
+.mb-tab{flex:1;text-align:center;text-decoration:none;color:var(--ink);font-weight:700;font-size:clamp(13px,1.4vw,16px);letter-spacing:.04em;text-transform:uppercase;padding:14px 8px;border:1.5px solid var(--ink)}
+.mb-tab.on{background:var(--ink);color:#fff}
+.mb-board{display:none}.mb-board.on{display:block}
+.mb-venue{margin:20px 0 40px}
+.mb-venue h2{font-size:clamp(40px,6vw,96px);font-weight:900;letter-spacing:-.06em;line-height:.9;text-transform:uppercase;margin:10px 0 14px}
+.mb-venue .lead{font-size:clamp(17px,1.4vw,21px);line-height:1.35;max-width:52ch;margin:0 0 20px}
+.mb-gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.mb-gal img{height:clamp(240px,42vh,440px);width:auto;flex:none;scroll-snap-align:start;display:block}
+.mb-block{border-top:3px solid var(--ink);padding:30px 0 56px}
+.mb-block header{display:grid;grid-template-columns:50px 1fr;gap:6px 16px;margin-bottom:22px}
+.mb-bn{font-family:'IBM Plex Mono',monospace;font-size:12px;padding-top:10px}
+.mb-block h3{font-size:clamp(30px,4vw,56px);font-weight:900;letter-spacing:-.05em;line-height:.9;text-transform:uppercase;margin:0}
+.mb-block header p{grid-column:2;font-size:17px;opacity:.75;margin:0}
+.mb-grid{columns:4 250px;column-gap:14px}
+.mb-card{break-inside:avoid;margin:0 0 14px;background:#fff;border:1px solid var(--line);transition:box-shadow .2s,opacity .2s}
+.mb-card.is-yes{box-shadow:0 0 0 3px var(--yes),0 0 0 4px var(--ink)}
+.mb-card.is-no{opacity:.45}
+.mb-img{display:block;background:#e6dfd8}.mb-img img{display:block;width:100%;height:auto}
+.mb-body{padding:14px 14px 12px;display:flex;flex-direction:column;gap:7px}
+.mb-card h4{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:0}
+.mb-card p{font-size:14px;line-height:1.35;margin:0}
+.mb-vote{display:flex;gap:6px;margin-top:4px}
+.mb-vote button{flex:1;font:inherit;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:9px 6px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink)}
+.mb-yes[aria-pressed=true]{background:var(--yes)}
+.mb-no[aria-pressed=true]{background:var(--ink);color:#fff}
+.mb-card textarea,.mb-general{width:100%;font:inherit;font-size:14px;border:0;border-bottom:1.5px solid var(--line);background:transparent;padding:6px 0;resize:vertical;outline:none}
+.mb-cr{font-size:11px;opacity:.5;color:inherit;text-decoration:none}
+.mb-send{background:#fff;border:1.5px solid var(--ink);padding:clamp(22px,4vw,40px);display:grid;gap:12px;margin-bottom:24px}
+.mb-send h3{font-size:clamp(24px,3vw,40px);font-weight:900;letter-spacing:-.04em;line-height:.95;text-transform:uppercase;margin:0}
+.mb-general{font-size:16px}
+.mb-out{background:var(--ink);color:#fff;padding:clamp(22px,4vw,40px);display:grid;gap:14px}
+.mb-out .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mb-out button{background:var(--yes);color:#000;border:0;padding:16px 24px;font:inherit;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#mb-txt{width:100%;font:inherit;font-size:14px;color:#fff;background:transparent;border:1px solid #555;padding:8px}
+.mb-status{margin:0;font-size:15px;min-height:18px}
+.mb-foot{font-size:12px;opacity:.55;margin-top:22px;line-height:1.5}
+
+.mb-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mb-day{background:#fff;border:1px solid rgba(0,0,0,.12);padding:20px}
+.mb-day h4{font-size:26px;font-weight:900;letter-spacing:-.04em;text-transform:uppercase;margin:6px 0 16px;line-height:1}
+.mb-day ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.mb-day li{display:grid;gap:3px;border-top:1px solid rgba(0,0,0,.12);padding-top:12px}
+.mb-day li img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:8px}
+.mb-day li b{font-size:17px;font-weight:700}
+.mb-day li em{font-style:normal;font-size:15px;opacity:.7}
+</style></head><body>
+<main id="mood" class="mood">
+<div class="mb-head"><p class="mono">Мудборд свадьбы · две площадки</p><h1>Ваш стиль</h1>
+<p>Два мудборда, по одному на каждую площадку. Отметьте, что нравится, а что не ваше, и напишите пару слов там, где хочется. Всё сохраняется само.</p></div>
+<div class="mb-dress"><p class="mono">Платье невесты</p><h3>Выбран Situationist</h3><p>Эскизы платья с ценами ждём до конца года.</p></div>
+<nav class="mb-tabs"><a href="#kvareli" class="mb-tab" data-b="kv">Kvareli Lake Resort</a><a href="#tsinandali" class="mb-tab" data-b="ts">Tsinandali Estate</a></nav>
+<div class="mb-board" id="b-kv" data-b="kv" data-anchor="kvareli">
+<div class="mb-venue"><p class="mono">Площадка</p><h2>Kvareli Lake Resort</h2><p class="lead">Озеро, горы и современная архитектура из дерева и бетона. Стиль - природный и сдержанный: свет, фактуры, вид.</p><div class="mb-gal"><img src="/na-mood-x7m2/venue/kv-1.jpg" alt="Kvareli Lake Resort" loading="lazy"><img src="/na-mood-x7m2/venue/kv-2.jpg" alt="Kvareli Lake Resort" loading="lazy"><img src="/na-mood-x7m2/venue/kv-3.jpg" alt="Kvareli Lake Resort" loading="lazy"><img src="/na-mood-x7m2/venue/kv-4.jpg" alt="Kvareli Lake Resort" loading="lazy"><img src="/na-mood-x7m2/venue/kv-5.jpg" alt="Kvareli Lake Resort" loading="lazy"><img src="/na-mood-x7m2/venue/kv-6.jpg" alt="Kvareli Lake Resort" loading="lazy"></div></div>
+<section class="mb-block mb-zones"><header><span class="mb-bn">01</span><h3>Раскладка по зонам</h3><p>Где проходит каждая часть программы.</p></header><div class="mb-days"><div class="mb-day"><p class="mono">День 1</p><h4>Первый ужин</h4><ol><li><span class="mono">Вечер</span><b>Ужин</b><em>Грузинский ресторан и веранда</em></li></ol></div><div class="mb-day"><p class="mono">День 2</p><h4>Свадьба</h4><ol><li><span class="mono">Днём</span><b>Пул-пати и поздний завтрак</b><em>У бассейна</em></li><li><img src="/na-mood-x7m2/venue/kv-5.jpg" alt="Пирс на озере" loading="lazy"><span class="mono">Затем</span><b>Церемония</b><em>Пирс на озере</em></li><li><img src="/na-mood-x7m2/venue/kv-4.jpg" alt="Веранда с видом на Алазанскую долину, европейский корпус" loading="lazy"><span class="mono">Вечер</span><b>Ужин</b><em>Веранда с видом на Алазанскую долину, европейский корпус</em></li></ol></div><div class="mb-day"><p class="mono">День 3</p><h4>День огня</h4><ol><li><span class="mono">Днём</span><b>Плывём на лодках</b><em>Через озеро</em></li><li><span class="mono">Дальше</span><b>Идём пешком</b><em>Тропа к хинкальному домику</em></li><li><span class="mono">Вечер</span><b>Гриль-пати, гитара и костёр</b><em>Хинкальный домик</em></li></ol></div></div></section><section class="mb-block"><header><span class="mb-bn">02</span><h3>Атмосфера</h3><p>Современно и тепло, без лишнего.</p></header><div class="mb-grid"><article class="mb-card" data-id="m05" data-title="Как в галерее">
+<a class="mb-img" href="/na-mood-x7m2/img/m05.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m05.jpg" alt="Как в галерее" loading="lazy"></a>
+<div class="mb-body"><h4>Как в галерее</h4><p>Светлое пространство, минимум предметов, много пустоты.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Alex Mari Photography · The Knot</a></div></article><article class="mb-card" data-id="m08" data-title="Интерьерная свадьба">
+<a class="mb-img" href="/na-mood-x7m2/img/m08.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m08.jpg" alt="Интерьерная свадьба" loading="lazy"></a>
+<div class="mb-body"><h4>Интерьерная свадьба</h4><p>Длинный стол как в загородном доме.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/new-wedding-trends" target="_blank" rel="noopener">Фото: Nicole Aston Photography · The Knot</a></div></article></div></section><section class="mb-block"><header><span class="mb-bn">03</span><h3>Номера</h3><p>В номера гостей мы добавляем немного декора, чтобы сделать их уютнее: грузинские подушки, коврики-килимы и немного флористики.</p></header><div class="mb-grid"><article class="mb-card" data-id="kr1" data-title="Номер с видом на озеро">
+<a class="mb-img" href="/na-mood-x7m2/img/kr1.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/kr1.jpg" alt="Номер с видом на озеро" loading="lazy"></a>
+<div class="mb-body"><h4>Номер с видом на озеро</h4><p>Так номера выглядят сейчас: светлые стены, лён, панорамное окно.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://kvarelilakeresort.ge/rooms/" target="_blank" rel="noopener">Фото: Kvareli Lake Resort</a></div></article><article class="mb-card" data-id="kr2" data-title="Люкс">
+<a class="mb-img" href="/na-mood-x7m2/img/kr2.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/kr2.jpg" alt="Люкс" loading="lazy"></a>
+<div class="mb-body"><h4>Люкс</h4><p>Дерево, ротанг, вид на горы.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://kvarelilakeresort.ge/rooms/" target="_blank" rel="noopener">Фото: Kvareli Lake Resort</a></div></article><article class="mb-card" data-id="kd1" data-title="Подушки">
+<a class="mb-img" href="/na-mood-x7m2/img/kd1.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/kd1.jpg" alt="Подушки" loading="lazy"></a>
+<div class="mb-body"><h4>Подушки</h4><p>Подушка с грузинским орнаментом рядом с льняной и кожаной - тёплые приглушённые цвета.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.westelm.co.uk" target="_blank" rel="noopener">Фото: West Elm</a></div></article><article class="mb-card" data-id="kd2" data-title="Коврик у кровати">
+<a class="mb-img" href="/na-mood-x7m2/img/kd2.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/kd2.jpg" alt="Коврик у кровати" loading="lazy"></a>
+<div class="mb-body"><h4>Коврик у кровати</h4><p>Плоский тканый коврик-килим из натуральных волокон с мягким узором.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.laredoute.co.uk" target="_blank" rel="noopener">Фото: La Redoute</a></div></article><article class="mb-card" data-id="kd3" data-title="Немного зелени">
+<a class="mb-img" href="/na-mood-x7m2/img/kd3.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/kd3.jpg" alt="Немного зелени" loading="lazy"></a>
+<div class="mb-body"><h4>Немного зелени</h4><p>Ветки в керамической вазе на столике у окна - без пышных букетов.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://melodymaison.co.uk" target="_blank" rel="noopener">Фото: Melody Maison</a></div></article></div></section><section class="mb-block"><header><span class="mb-bn">04</span><h3>Флористика и стол</h3><p>Природные формы и мягкий свет.</p></header><div class="mb-grid"><article class="mb-card" data-id="m15" data-title="Зелень и овощи">
+<a class="mb-img" href="/na-mood-x7m2/img/m15.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m15.jpg" alt="Зелень и овощи" loading="lazy"></a>
+<div class="mb-body"><h4>Зелень и овощи</h4><p>Артишоки, травы, природные формы.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Emotions + Math; à la Chloe · The Knot</a></div></article><article class="mb-card" data-id="m17" data-title="Лёгкие цветы и свечи">
+<a class="mb-img" href="/na-mood-x7m2/img/m17.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m17.jpg" alt="Лёгкие цветы и свечи" loading="lazy"></a>
+<div class="mb-body"><h4>Лёгкие цветы и свечи</h4><p>Немного цветов, тонкие свечи, графичность.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/new-wedding-trends" target="_blank" rel="noopener">Фото: Nikki Daskalakis, Renee Hollingshead · The Knot</a></div></article><article class="mb-card" data-id="m22" data-title="Вышивка">
+<a class="mb-img" href="/na-mood-x7m2/img/m22.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m22.jpg" alt="Вышивка" loading="lazy"></a>
+<div class="mb-body"><h4>Вышивка</h4><p>Вышитые надписи и детали ручной работы.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Ethereal Thread Co. · The Knot</a></div></article><article class="mb-card" data-id="m23" data-title="Тёплый свет">
+<a class="mb-img" href="/na-mood-x7m2/img/m23.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m23.jpg" alt="Тёплый свет" loading="lazy"></a>
+<div class="mb-body"><h4>Тёплый свет</h4><p>Длинные столы, гирлянды, мягкий вечерний свет.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Brandon Kidd Photography · The Knot</a></div></article></div></section><section class="mb-block"><header><span class="mb-bn">05</span><h3>Полиграфия</h3><p>Чистая графика и единый стиль.</p></header><div class="mb-grid"><article class="mb-card" data-id="m41" data-title="Личные приглашения">
+<a class="mb-img" href="/na-mood-x7m2/img/m41.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m41.jpg" alt="Личные приглашения" loading="lazy"></a>
+<div class="mb-body"><h4>Личные приглашения</h4><p>Каждая деталь про пару.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wes-anderson-wedding-invitations" target="_blank" rel="noopener">Фото: The Knot Invitations · The Knot</a></div></article><article class="mb-card" data-id="m43" data-title="Рисованные иллюстрации">
+<a class="mb-img" href="/na-mood-x7m2/img/m43.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m43.jpg" alt="Рисованные иллюстрации" loading="lazy"></a>
+<div class="mb-body"><h4>Рисованные иллюстрации</h4><p>Акварель и рисунок руки художника.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wes-anderson-wedding-invitations" target="_blank" rel="noopener">Фото: The Knot Invitations · The Knot</a></div></article><article class="mb-card" data-id="m46" data-title="Айдентика свадьбы">
+<a class="mb-img" href="/na-mood-x7m2/img/m46.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m46.jpg" alt="Айдентика свадьбы" loading="lazy"></a>
+<div class="mb-body"><h4>Айдентика свадьбы</h4><p>Монограмма и единый стиль на всём.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wes-anderson-wedding-invitations" target="_blank" rel="noopener">Фото: The Knot Invitations · The Knot</a></div></article><article class="mb-card" data-id="m47" data-title="В стиле отеля">
+<a class="mb-img" href="/na-mood-x7m2/img/m47.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m47.jpg" alt="В стиле отеля" loading="lazy"></a>
+<div class="mb-body"><h4>В стиле отеля</h4><p>Полиграфия как в бутик-отеле.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wes-anderson-wedding-invitations" target="_blank" rel="noopener">Фото: The Knot Invitations · The Knot</a></div></article></div></section><section class="mb-block"><header><span class="mb-bn">06</span><h3>Еда</h3><p>Живая кухня и общий стол.</p></header><div class="mb-grid"><article class="mb-card" data-id="m52" data-title="Шеф готовит при гостях">
+<a class="mb-img" href="/na-mood-x7m2/img/m52.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m52.jpg" alt="Шеф готовит при гостях" loading="lazy"></a>
+<div class="mb-body"><h4>Шеф готовит при гостях</h4><p>Живая станция на открытом воздухе.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-food-trends" target="_blank" rel="noopener">Фото: Windows Catering · The Knot</a></div></article><article class="mb-card" data-id="m53" data-title="Общие блюда">
+<a class="mb-img" href="/na-mood-x7m2/img/m53.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m53.jpg" alt="Общие блюда" loading="lazy"></a>
+<div class="mb-body"><h4>Общие блюда</h4><p>Еда на общем столе, как дома.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-food-trends" target="_blank" rel="noopener">Фото: Megan Noll Photography · The Knot</a></div></article><article class="mb-card" data-id="m55" data-title="Ночные десерты">
+<a class="mb-img" href="/na-mood-x7m2/img/m55.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m55.jpg" alt="Ночные десерты" loading="lazy"></a>
+<div class="mb-body"><h4>Ночные десерты</h4><p>Десерты, которые приходят к гостям на танцпол.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-food-trends" target="_blank" rel="noopener">Фото: Afrik Amando; Pinch Food Design · The Knot</a></div></article><article class="mb-card" data-id="m81" data-title="Бранч наутро">
+<a class="mb-img" href="/na-mood-x7m2/img/m81.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m81.jpg" alt="Бранч наутро" loading="lazy"></a>
+<div class="mb-body"><h4>Бранч наутро</h4><p>Спокойный завтрак после свадьбы.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-food-trends" target="_blank" rel="noopener">Фото: Kate Pease Photography · The Knot</a></div></article></div></section><section class="mb-block"><header><span class="mb-bn">07</span><h3>Фото и видео</h3><p>Снимают два фотографа и видеограф. Ниже - стиль съёмки на выбор.</p></header><div class="mb-grid"><article class="mb-card" data-id="m70" data-title="Движение">
+<a class="mb-img" href="/na-mood-x7m2/img/m70.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m70.jpg" alt="Движение" loading="lazy"></a>
+<div class="mb-body"><h4>Движение</h4><p>Живые, чуть смазанные кадры.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-photo-trends" target="_blank" rel="noopener">Фото: In Bianco e Nero · The Knot</a></div></article><article class="mb-card" data-id="m72" data-title="Вспышка ночью">
+<a class="mb-img" href="/na-mood-x7m2/img/m72.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m72.jpg" alt="Вспышка ночью" loading="lazy"></a>
+<div class="mb-body"><h4>Вспышка ночью</h4><p>Яркие кадры с вечеринки.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-photo-trends" target="_blank" rel="noopener">Фото: Love is Rad · The Knot</a></div></article><article class="mb-card" data-id="m75" data-title="Взгляд пары">
+<a class="mb-img" href="/na-mood-x7m2/img/m75.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m75.jpg" alt="Взгляд пары" loading="lazy"></a>
+<div class="mb-body"><h4>Взгляд пары</h4><p>Пара снимает друг друга.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-photo-trends" target="_blank" rel="noopener">Фото: Melani Lust Photography · The Knot</a></div></article><article class="mb-card" data-id="m76" data-title="Как в кино">
+<a class="mb-img" href="/na-mood-x7m2/img/m76.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m76.jpg" alt="Как в кино" loading="lazy"></a>
+<div class="mb-body"><h4>Как в кино</h4><p>Кинематографичный свет и кадр.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/new-wedding-trends" target="_blank" rel="noopener">Фото: Kir2Ben, Renee Hollingshead · The Knot</a></div></article><article class="mb-card" data-id="m78" data-title="С дрона">
+<a class="mb-img" href="/na-mood-x7m2/img/m78.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m78.jpg" alt="С дрона" loading="lazy"></a>
+<div class="mb-body"><h4>С дрона</h4><p>Масштаб места с высоты.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-photo-trends" target="_blank" rel="noopener">Фото: Brett Heidebrecht Photography · The Knot</a></div></article></div></section>
+<div class="mb-send"><h3>Комментарий по Kvareli Lake Resort</h3><span class="mono mb-count"></span>
+<textarea class="mb-general" data-g="gen-kv" rows="3" placeholder="Что ещё хочется, что точно не надо"></textarea></div></div><div class="mb-board" id="b-ts" data-b="ts" data-anchor="tsinandali">
+<div class="mb-venue"><p class="mono">Площадка</p><h2>Tsinandali Estate</h2><p class="lead">Исторический парк и дворец князей Чавчавадзе, вековые деревья, винный погреб. Стиль - европейская классика: свечи, лён, фрукты, вино.</p><div class="mb-gal"><img src="/na-mood-x7m2/venue/ts-1.jpg" alt="Tsinandali Estate" loading="lazy"><img src="/na-mood-x7m2/venue/ts-2.jpg" alt="Tsinandali Estate" loading="lazy"><img src="/na-mood-x7m2/venue/ts-3.jpg" alt="Tsinandali Estate" loading="lazy"><img src="/na-mood-x7m2/venue/ts-4.jpg" alt="Tsinandali Estate" loading="lazy"><img src="/na-mood-x7m2/venue/ts-5.jpg" alt="Tsinandali Estate" loading="lazy"><img src="/na-mood-x7m2/venue/ts-6.jpg" alt="Tsinandali Estate" loading="lazy"></div></div>
+<section class="mb-block mb-zones"><header><span class="mb-bn">01</span><h3>Раскладка по зонам</h3><p>Где проходит каждая часть программы.</p></header><div class="mb-days"><div class="mb-day"><p class="mono">День 1</p><h4>Первый ужин</h4><ol><li><span class="mono">Вечер</span><b>Ужин</b><em>Веранда в винограднике</em></li></ol></div><div class="mb-day"><p class="mono">День 2</p><h4>Свадьба</h4><ol><li><span class="mono">Днём</span><b>Свадьба</b><em>Усадьба князей Чавчавадзе</em></li><li><span class="mono">Вечер</span><b>Концерт</b><em>Амфитеатр</em></li><li><img src="/na-mood-x7m2/venue/ts-2.jpg" alt="Один из залов - с разными комнатами" loading="lazy"><span class="mono">Ночь</span><b>Ужин</b><em>Один из залов - с разными комнатами</em></li></ol></div><div class="mb-day"><p class="mono">День 3</p><h4>День огня</h4><ol><li><img src="/na-mood-x7m2/venue/ts-7.jpg" alt="Отдельное пространство на территории усадьбы" loading="lazy"><span class="mono">Вечер</span><b>Вечер огня</b><em>Отдельное пространство на территории усадьбы</em></li></ol></div></div></section><section class="mb-block"><header><span class="mb-bn">02</span><h3>Атмосфера</h3><p>Старая Европа, спокойно и благородно.</p></header><div class="mb-grid"><article class="mb-card" data-id="m01" data-title="Свечи и камень">
+<a class="mb-img" href="/na-mood-x7m2/img/m01.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m01.jpg" alt="Свечи и камень" loading="lazy"></a>
+<div class="mb-body"><h4>Свечи и камень</h4><p>Свечи и цветы на старой каменной лестнице.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: The Vernacular Photography; Oh, Maria Flores · The Knot</a></div></article><article class="mb-card" data-id="m02" data-title="Гранаты и тёмные фрукты">
+<a class="mb-img" href="/na-mood-x7m2/img/m02.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m02.jpg" alt="Гранаты и тёмные фрукты" loading="lazy"></a>
+<div class="mb-body"><h4>Гранаты и тёмные фрукты</h4><p>Насыщенный цвет и фактура кахетинской осени.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Robert Marcillas · The Knot</a></div></article><article class="mb-card" data-id="m04" data-title="Белое и серебро">
+<a class="mb-img" href="/na-mood-x7m2/img/m04.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m04.jpg" alt="Белое и серебро" loading="lazy"></a>
+<div class="mb-body"><h4>Белое и серебро</h4><p>Высокие подсвечники, белый лён, много воздуха.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Emotions + Math; à la Chloe · The Knot</a></div></article><article class="mb-card" data-id="m13" data-title="Сложные цвета">
+<a class="mb-img" href="/na-mood-x7m2/img/m13.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m13.jpg" alt="Сложные цвета" loading="lazy"></a>
+<div class="mb-body"><h4>Сложные цвета</h4><p>Глубокие, приглушённые сочетания вместо белого.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/new-wedding-trends" target="_blank" rel="noopener">Фото: Chanmiphoto, Nikki Daskalakis · The Knot</a></div></article></div></section><section class="mb-block"><header><span class="mb-bn">03</span><h3>Флористика и стол</h3><p>Сад, фрукты, свечи, текстиль.</p></header><div class="mb-grid"><article class="mb-card" data-id="m14" data-title="Фрукты на столе">
+<a class="mb-img" href="/na-mood-x7m2/img/m14.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m14.jpg" alt="Фрукты на столе" loading="lazy"></a>
+<div class="mb-body"><h4>Фрукты на столе</h4><p>Виноград, груши и инжир вместо классических композиций.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: The Vernacular Photography; Oh, Maria Flores · The Knot</a></div></article><article class="mb-card" data-id="m16" data-title="Сад на столе">
+<a class="mb-img" href="/na-mood-x7m2/img/m16.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m16.jpg" alt="Сад на столе" loading="lazy"></a>
+<div class="mb-body"><h4>Сад на столе</h4><p>Длинный стол в цветах под открытым небом.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/new-wedding-trends" target="_blank" rel="noopener">Фото: Lightfeel Weddings, Chanmiphoto · The Knot</a></div></article><article class="mb-card" data-id="m20" data-title="Драпировки">
+<a class="mb-img" href="/na-mood-x7m2/img/m20.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m20.jpg" alt="Драпировки" loading="lazy"></a>
+<div class="mb-body"><h4>Драпировки</h4><p>Ткань подчёркивает архитектуру.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Joseph Pascual · The Knot</a></div></article><article class="mb-card" data-id="m24" data-title="Лампа среди цветов">
+<a class="mb-img" href="/na-mood-x7m2/img/m24.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m24.jpg" alt="Лампа среди цветов" loading="lazy"></a>
+<div class="mb-body"><h4>Лампа среди цветов</h4><p>Домашний свет внутри флористики.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Ledia Tashi; John Campbell Events · The Knot</a></div></article><article class="mb-card" data-id="m27" data-title="Кружево и лён">
+<a class="mb-img" href="/na-mood-x7m2/img/m27.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m27.jpg" alt="Кружево и лён" loading="lazy"></a>
+<div class="mb-body"><h4>Кружево и лён</h4><p>Тихая роскошь на открытом воздухе.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Foolishly Rushing In · The Knot</a></div></article></div></section><section class="mb-block"><header><span class="mb-bn">04</span><h3>Полиграфия</h3><p>Тактильная классика.</p></header><div class="mb-grid"><article class="mb-card" data-id="m42" data-title="Мягкая классика">
+<a class="mb-img" href="/na-mood-x7m2/img/m42.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m42.jpg" alt="Мягкая классика" loading="lazy"></a>
+<div class="mb-body"><h4>Мягкая классика</h4><p>Банты, кружево, пастель.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wes-anderson-wedding-invitations" target="_blank" rel="noopener">Фото: The Knot Invitations · The Knot</a></div></article><article class="mb-card" data-id="m44" data-title="Сургучные печати">
+<a class="mb-img" href="/na-mood-x7m2/img/m44.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m44.jpg" alt="Сургучные печати" loading="lazy"></a>
+<div class="mb-body"><h4>Сургучные печати</h4><p>Тактильная классика.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wes-anderson-wedding-invitations" target="_blank" rel="noopener">Фото: Tamara Gruner; Mi-Te Stationery · The Knot</a></div></article><article class="mb-card" data-id="m45" data-title="Исторические орнаменты">
+<a class="mb-img" href="/na-mood-x7m2/img/m45.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m45.jpg" alt="Исторические орнаменты" loading="lazy"></a>
+<div class="mb-body"><h4>Исторические орнаменты</h4><p>Старинные мотивы и рамки.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wes-anderson-wedding-invitations" target="_blank" rel="noopener">Фото: The Knot Invitations · The Knot</a></div></article><article class="mb-card" data-id="m48" data-title="Приглашение-объект">
+<a class="mb-img" href="/na-mood-x7m2/img/m48.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m48.jpg" alt="Приглашение-объект" loading="lazy"></a>
+<div class="mb-body"><h4>Приглашение-объект</h4><p>Бумага, которую хочется держать в руках.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/new-wedding-trends" target="_blank" rel="noopener">Фото: Lightfeel Weddings, Renee Hollingshead · The Knot</a></div></article></div></section><section class="mb-block"><header><span class="mb-bn">05</span><h3>Еда</h3><p>Стол винного поместья.</p></header><div class="mb-grid"><article class="mb-card" data-id="m56" data-title="Десерт в бокалах">
+<a class="mb-img" href="/na-mood-x7m2/img/m56.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m56.jpg" alt="Десерт в бокалах" loading="lazy"></a>
+<div class="mb-body"><h4>Десерт в бокалах</h4><p>Тирамису и кремы порционно вместо торта.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-food-trends" target="_blank" rel="noopener">Фото: Bite Catering Couture · The Knot</a></div></article><article class="mb-card" data-id="m59" data-title="Сыр и вино">
+<a class="mb-img" href="/na-mood-x7m2/img/m59.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m59.jpg" alt="Сыр и вино" loading="lazy"></a>
+<div class="mb-body"><h4>Сыр и вино</h4><p>Сыры, мёд, хлеб - стол винного поместья.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-decor-trends" target="_blank" rel="noopener">Фото: Robert Marcillas · The Knot</a></div></article><article class="mb-card" data-id="m60" data-title="Меню-история">
+<a class="mb-img" href="/na-mood-x7m2/img/m60.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m60.jpg" alt="Меню-история" loading="lazy"></a>
+<div class="mb-body"><h4>Меню-история</h4><p>Меню рассказывает историю пары.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-food-trends" target="_blank" rel="noopener">Фото: Jen Lynne Photography · The Knot</a></div></article></div></section><section class="mb-block"><header><span class="mb-bn">06</span><h3>Фото и видео</h3><p>Снимают два фотографа и видеограф. Ниже - стиль съёмки на выбор.</p></header><div class="mb-grid"><article class="mb-card" data-id="m71" data-title="Документальная съёмка">
+<a class="mb-img" href="/na-mood-x7m2/img/m71.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m71.jpg" alt="Документальная съёмка" loading="lazy"></a>
+<div class="mb-body"><h4>Документальная съёмка</h4><p>Без постановки, как было.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-photo-trends" target="_blank" rel="noopener">Фото: Heidi Uhlman Photography · The Knot</a></div></article><article class="mb-card" data-id="m73" data-title="Плёнка">
+<a class="mb-img" href="/na-mood-x7m2/img/m73.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m73.jpg" alt="Плёнка" loading="lazy"></a>
+<div class="mb-body"><h4>Плёнка</h4><p>Аналоговое зерно и цвет.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-photo-trends" target="_blank" rel="noopener">Фото: Mo Davis Photography · The Knot</a></div></article><article class="mb-card" data-id="m74" data-title="Камеры у гостей">
+<a class="mb-img" href="/na-mood-x7m2/img/m74.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m74.jpg" alt="Камеры у гостей" loading="lazy"></a>
+<div class="mb-body"><h4>Камеры у гостей</h4><p>Плёночные мыльницы на столах.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-photo-trends" target="_blank" rel="noopener">Фото: Kir2Ben · The Knot</a></div></article><article class="mb-card" data-id="m77" data-title="Как в журнале">
+<a class="mb-img" href="/na-mood-x7m2/img/m77.jpg" target="_blank" rel="noopener"><img src="/na-mood-x7m2/img/m77.jpg" alt="Как в журнале" loading="lazy"></a>
+<div class="mb-body"><h4>Как в журнале</h4><p>Редакционная постановка.</p>
+<div class="mb-vote"><button type="button" class="mb-yes" aria-pressed="false">Нравится</button><button type="button" class="mb-no" aria-pressed="false">Не моё</button></div>
+<textarea rows="1" placeholder="Комментарий"></textarea>
+<a class="mb-cr" href="https://www.theknot.com/content/wedding-photo-trends" target="_blank" rel="noopener">Фото: A.G. Photography · The Knot</a></div></article></div></section>
+<div class="mb-send"><h3>Комментарий по Tsinandali Estate</h3><span class="mono mb-count"></span>
+<textarea class="mb-general" data-g="gen-ts" rows="3" placeholder="Что ещё хочется, что точно не надо"></textarea></div></div>
+<div class="mb-out"><p class="mb-status" id="mb-info">Отметки сохраняются в этом браузере.</p>
+<div class="row"><span class="mb-status" id="mb-status"></span><button type="button" id="mb-copy">Скопировать ответы</button></div>
+<textarea id="mb-txt" rows="6" hidden></textarea></div>
+<p class="mb-foot">Фото площадок - из презентации RUNO. Фото номеров - с сайта Kvareli Lake Resort. Остальные референсы - из обзоров трендов The Knot 2026-2027 и каталогов, источники указаны на карточках.</p>
+</main><script>(function(){
+var KEY="runo-mood2-na";var cards=[].slice.call(document.querySelectorAll('.mb-card'));
+var gens=[].slice.call(document.querySelectorAll('.mb-general'));
+var st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+var db=null,live=false,chains={},timers={},info=document.getElementById('mb-info');
+function byId(id){return cards.filter(function(c){return c.dataset.id===id})}
+function paint(c){var s=st[c.dataset.id]||{};c.querySelector('.mb-yes').setAttribute('aria-pressed',s.v==='yes');c.querySelector('.mb-no').setAttribute('aria-pressed',s.v==='no');
+c.classList.toggle('is-yes',s.v==='yes');c.classList.toggle('is-no',s.v==='no');var ta=c.querySelector('textarea');if(document.activeElement!==ta)ta.value=s.c||''}
+function count(){[].slice.call(document.querySelectorAll('.mb-board')).forEach(function(b){var cs=b.querySelectorAll('.mb-card'),y=0,k=0;
+[].forEach.call(cs,function(c){var s=st[c.dataset.id]||{};if(s.v==='yes')y++;if(s.v||s.c)k++});b.querySelector('.mb-count').textContent='Нравится: '+y+' · отмечено: '+k+' из '+cs.length})}
+function local(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}count()}
+function push(id){if(!live)return;var x=st[id]||{};var data={v:x.v||'',c:x.c||'',at:x.at||Date.now()};
+chains[id]=(chains[id]||Promise.resolve()).then(function(){return db.doc('votes/'+id).set(data)}).catch(function(e){if(e&&e.code==='invalid_argument'){live=false;info.textContent='Сохранить на сервере не получилось. Нажмите «Скопировать ответы» и пришлите их в WhatsApp.'}})}
+function change(id,later){st[id].at=Date.now();local();if(later){clearTimeout(timers[id]);timers[id]=setTimeout(function(){push(id)},900)}else push(id)}
+cards.forEach(function(c){var id=c.dataset.id;paint(c);
+c.querySelector('.mb-yes').onclick=function(){st[id]=st[id]||{};st[id].v=st[id].v==='yes'?'':'yes';paint(c);change(id)};
+c.querySelector('.mb-no').onclick=function(){st[id]=st[id]||{};st[id].v=st[id].v==='no'?'':'no';paint(c);change(id)};
+c.querySelector('textarea').oninput=function(e){st[id]=st[id]||{};st[id].c=e.target.value;change(id,true)};});
+gens.forEach(function(g){var id=g.dataset.g;g.value=(st[id]||{}).c||'';g.oninput=function(){st[id]=st[id]||{};st[id].c=g.value;change(id,true)}});
+count();
+var tabs=[].slice.call(document.querySelectorAll('.mb-tab')),boards=[].slice.call(document.querySelectorAll('.mb-board'));
+function show(){var h=(location.hash||'').slice(1);var b=boards.filter(function(x){return x.dataset.anchor===h})[0]||boards[0];
+boards.forEach(function(x){x.classList.toggle('on',x===b)});tabs.forEach(function(t){t.classList.toggle('on',t.dataset.b===b.dataset.b)})}
+tabs.forEach(function(t){t.onclick=function(ev){ev.preventDefault();var a=t.getAttribute('href');try{history.replaceState(null,'',a)}catch(e){location.hash=a};show();var n=document.querySelector('.mb-tabs');window.scrollTo({top:n.offsetTop,behavior:'smooth'})}});
+window.addEventListener('hashchange',show);show();
+function text(){var out='МУДБОРД СВАДЬБЫ - ОТВЕТЫ';boards.forEach(function(b){var name=b.querySelector('.mb-venue h2').textContent;var yes=[],no=[],com=[];
+[].forEach.call(b.querySelectorAll('.mb-card'),function(c){var x=st[c.dataset.id]||{};var t=c.dataset.title;if(x.v==='yes')yes.push(t);if(x.v==='no')no.push(t);if(x.c&&x.c.trim())com.push(t+' - '+x.c.trim())});
+var g=st['gen-'+b.dataset.b]||{};out+='\n\n== '+name+' ==\nНРАВИТСЯ: '+(yes.join(', ')||'-')+'\nНЕ МОЁ: '+(no.join(', ')||'-')+'\nКОММЕНТАРИИ:\n'+(com.join('\n')||'-')+'\nОБЩЕЕ: '+((g.c||'').trim()||'-')});return out}
+document.getElementById('mb-copy').onclick=function(){var t=text(),s=document.getElementById('mb-status'),o=document.getElementById('mb-txt');
+function fb(){o.value=t;o.hidden=false;o.select();s.textContent='Выделите текст и скопируйте'}
+try{navigator.clipboard.writeText(t).then(function(){s.textContent='Скопировано - вставьте в сообщение'},fb)}catch(e){fb()}};
+if(window.claude&&claude.use){claude.use('db').then(function(d){if(!d)return;db=d;live=true;info.textContent='Ответы сохраняются автоматически - нажимать ничего не нужно.';
+db.collection('votes').onSnapshot(function(snap){snap.docs.forEach(function(doc){var x=doc.data()||{},id=doc.id,cur=st[id]||{};
+if(!cur.at||(x.at||0)>cur.at){st[id]={v:x.v||'',c:x.c||'',at:x.at};byId(id).forEach(paint);gens.forEach(function(g){if(g.dataset.g===id&&document.activeElement!==g)g.value=x.c||''})}});
+try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}count()},function(){live=false})}).catch(function(){})}
+})();
+</script></body></html>
