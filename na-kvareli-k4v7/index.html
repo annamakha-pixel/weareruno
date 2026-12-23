@@ -7,7 +7,7 @@
 <title>Николай и Анна · 14-17.07.2027 · RUNO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,900;1,400;1,900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0d0d0d;--paper:#fff;--mut:#8a8a8a;--line:#d9d9d6;--w:1680px;--pad:clamp(20px,4vw,64px)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -15,8 +15,8 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
-.serif{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:-.03em;line-height:.86}
-.serif i,.it{font-style:italic}
+.serif{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.055em;line-height:.88}
+.serif i,.it,h4 i{font-style:normal;font-weight:200}
 .lbl{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .mut{color:var(--mut)}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
@@ -41,7 +41,7 @@ section{padding:clamp(72px,10vw,150px) 0}
 .big{font-size:clamp(72px,14vw,300px)}
 .h2{font-size:clamp(56px,8vw,170px)}
 .h3{font-size:clamp(38px,4.2vw,76px)}
-.lead{font-family:'Playfair Display',serif;font-size:clamp(22px,2.2vw,36px);line-height:1.3;max-width:900px}
+.lead{font-family:'Inter Tight',sans-serif;font-weight:300;letter-spacing:-.01em;font-size:clamp(22px,2.2vw,36px);line-height:1.3;max-width:900px}
 .cols{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px)}
 .c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c3{grid-column:span 3}.c12{grid-column:span 12}
 .cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:10px}
@@ -51,7 +51,7 @@ section{padding:clamp(72px,10vw,150px) 0}
 .day{border-top:2px solid currentColor;padding-top:14px;text-decoration:none}
 .day .t{display:flex;justify-content:space-between}
 .day h3{font-size:clamp(48px,5.4vw,104px);margin:26px 0 18px}
-.day:nth-child(even) h3{font-style:italic}
+.day:nth-child(even) h3{font-style:normal;font-weight:200}
 /* beats */
 .beats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px);margin-top:clamp(40px,5vw,80px)}
 .beat{border-top:1px solid #555;padding-top:14px}
@@ -67,14 +67,14 @@ section{padding:clamp(72px,10vw,150px) 0}
 /* details grid */
 .det{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,32px)}
 .det div{border-top:2px solid currentColor;padding-top:14px}
-.det h4{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(28px,2.4vw,42px);line-height:1;letter-spacing:-.02em;margin:18px 0 14px}
-.det div:nth-child(even) h4{font-style:italic}
+.det h4{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(28px,2.4vw,42px);line-height:1;letter-spacing:-.02em;margin:18px 0 14px}
+.det div:nth-child(even) h4{font-style:normal;font-weight:200}
 /* rooms index */
 .idx a{display:grid;grid-template-columns:80px 1fr auto;align-items:baseline;gap:20px;padding:18px 0;border-top:1px solid #444;text-decoration:none}
 .idx a:last-child{border-bottom:1px solid #444}
 .idx .n{color:#9b9b9b}
-.idx .nm{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(30px,3.4vw,60px);line-height:1;letter-spacing:-.02em}
-.idx a:nth-child(even) .nm{font-style:italic}
+.idx .nm{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,60px);line-height:1;letter-spacing:-.02em}
+.idx a:nth-child(even) .nm{font-style:normal;font-weight:200}
 .idx a:hover .nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 /* galleries */
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,20px)}
@@ -82,11 +82,11 @@ section{padding:clamp(72px,10vw,150px) 0}
 .ar32{aspect-ratio:3/2}.ar45{aspect-ratio:4/5}.ar11{aspect-ratio:1}.ar34{aspect-ratio:3/4}.ar169{aspect-ratio:16/9}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,32px)}
 .facts div{border-top:2px solid currentColor;padding-top:14px}
-.facts b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,3.4vw,64px);line-height:1;letter-spacing:-.02em;margin:14px 0 8px}
+.facts b{display:block;font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(36px,3.4vw,64px);line-height:1;letter-spacing:-.02em;margin:14px 0 8px}
 .zones{width:100%;border-collapse:collapse}
 .zones td{padding:16px 12px 16px 0;border-top:1px solid var(--line);vertical-align:top}
 .zones td:first-child{width:16%}
-.zones td:nth-child(2){font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(22px,1.8vw,30px);line-height:1.15;width:34%}
+.zones td:nth-child(2){font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(22px,1.8vw,30px);line-height:1.15;width:34%}
 /* dress */
 .dress{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px) clamp(16px,2vw,32px)}
 .look{border-top:2px solid currentColor;padding-top:14px}
