@@ -235,8 +235,7 @@ footer{padding:140px 0 50px;position:relative}
 <div class="beat"><span class="lbl mut">04</span><p>На последних нотах над озером запускается салют.</p></div>
 </div></div></div>
 <div class="cols" style="margin-top:60px">
-<div class="c7"><figure><div class="ph ar32"><img src="/na-kvareli-k4v7/img/ref-piano.jpg" alt="" loading="lazy"></div><figcaption class="cap">рояль у воды ночью · референс</figcaption></figure></div>
-<div class="c5" style="margin-top:120px"><figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/ref-fireworks.jpg" alt="" loading="lazy"></div><figcaption class="cap">салют над озером · референс</figcaption></figure></div>
+<div class="c7" style="grid-column:6/-1"><figure><div class="ph ar32"><img src="/na-kvareli-k4v7/img/ref-fireworks.jpg" alt="" loading="lazy"></div><figcaption class="cap">салют над озером · референс</figcaption></figure></div>
 </div>
 </div></section>
 
@@ -250,10 +249,9 @@ footer{padding:140px 0 50px;position:relative}
 <div class="beat"><span class="lbl mut">Дальше</span><p>Пешком к хинкальному домику.</p></div>
 <div class="beat"><span class="lbl mut">Вечер</span><p>Гриль-пати, гитара и костёр.</p></div>
 </div>
-<div class="g3" style="margin-top:56px">
-<figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/ref-boats.jpg" alt="" loading="lazy"></div><figcaption class="cap">лодки у причала · референс</figcaption></figure>
-<figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/kv-corner.jpg" alt="" loading="lazy"></div><figcaption class="cap">Georgian Corner у озера · Kvareli Lake Resort</figcaption></figure>
-<figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/ref-bonfire.jpg" alt="" loading="lazy"></div><figcaption class="cap">костёр и гитара · референс</figcaption></figure>
+<div class="g3" style="margin-top:56px;grid-template-columns:1fr 1fr">
+<figure><div class="ph ar32"><img src="/na-kvareli-k4v7/img/kv-corner.jpg" alt="" loading="lazy"></div><figcaption class="cap">Georgian Corner у озера · Kvareli Lake Resort</figcaption></figure>
+<figure><div class="ph ar32"><img src="/na-kvareli-k4v7/img/ref-bonfire.jpg" alt="" loading="lazy"></div><figcaption class="cap">костёр и гитара · референс</figcaption></figure>
 </div>
 </div></section>
 
@@ -391,7 +389,7 @@ const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const hero=document.querySelector('.hero');
 function upd(){const y=scrollY;nav.classList.toggle('hide',y<hero.offsetHeight*.6);let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))}
 addEventListener('scroll',upd,{passive:true});upd();
-const fls=[...document.querySelectorAll('.fl,.elsym')];function par(){fls.forEach(f=>{const r=f.parentElement.getBoundingClientRect();const base=f.dataset.b||(f.dataset.b=getComputedStyle(f).transform==='none'?'':getComputedStyle(f).transform);const y=(r.top+r.height/2-innerHeight/2)*parseFloat(f.dataset.s);f.style.transform=(base?base+' ':'')+'translateY('+y.toFixed(1)+'px)'})}addEventListener('scroll',par,{passive:true});par();
+const fls=[...document.querySelectorAll('.fl,.elsym')];function par(){fls.forEach(f=>{const r=f.parentElement.getBoundingClientRect();if(f._base===undefined){const t=getComputedStyle(f).transform;f._base=t==='none'?'':t}const base=f._base;const y=(r.top+r.height/2-innerHeight/2)*parseFloat(f.dataset.s);f.style.transform=(base?base+' ':'')+'translateY('+y.toFixed(1)+'px)'})}addEventListener('scroll',par,{passive:true});par();
 </script>
 </body>
 </html>
