@@ -7,99 +7,88 @@
 <title>Николай и Анна · 14-17.07.2027 · RUNO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d0d0d;--paper:#fff;--mut:#8a8a8a;--line:#d9d9d6;--w:1680px;--pad:clamp(20px,4vw,64px)}
+:root{--ink:#1b1b1a;--paper:#fbfbf8;--mut:#9b9b96;--w:1600px;--pad:clamp(22px,5vw,96px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--paper);color:var(--ink);font-family:'Inter Tight',sans-serif;font-weight:300;font-size:17px;line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
-.serif{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.055em;line-height:.88}
+.serif{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.06em;line-height:.9}
 .serif i,.it,h4 i{font-style:normal;font-weight:200}
-.lbl{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 .mut{color:var(--mut)}
-.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;padding:0 var(--pad);height:52px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;transition:transform .3s}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad);position:relative}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:26px;padding:0 var(--pad);height:56px;background:rgba(251,251,248,.86);backdrop-filter:blur(14px);overflow-x:auto;white-space:nowrap;transition:transform .4s}
 nav.hide{transform:translateY(-100%)}
-nav .brand{font-weight:500;letter-spacing:.08em;margin-right:auto;font-size:12px}
-nav a{text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+nav .brand{font-weight:500;letter-spacing:.06em;margin-right:auto;font-size:11px}
+nav a{text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 nav a.on,nav a:hover{color:var(--ink)}
-/* hero */
-.hero{position:relative;height:100vh;min-height:620px;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
-.hero .bar{display:flex;justify-content:space-between;padding:22px var(--pad);position:relative;z-index:2}
-.hero .frame{position:absolute;left:0;right:0;top:9vh;bottom:11vh;overflow:hidden}
-.hero h1{position:relative;z-index:2;font-size:clamp(64px,12.2vw,250px);text-align:center;color:#fff;margin-bottom:-.02em}
-.hero .sub{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;padding:14px var(--pad) 22px;gap:20px}
-.hero .quote{font-size:15px;text-align:center;flex:1}
-/* sections */
-section{padding:clamp(72px,10vw,150px) 0}
-.dark{background:var(--ink);color:#fff}
-.dark .mut{color:#9b9b9b}
-.head{display:flex;justify-content:space-between;border-top:2px solid currentColor;padding-top:14px;margin-bottom:clamp(28px,4vw,56px);gap:20px}
-.big{font-size:clamp(72px,14vw,300px)}
-.h2{font-size:clamp(56px,8vw,170px)}
-.h3{font-size:clamp(38px,4.2vw,76px)}
-.lead{font-family:'Inter Tight',sans-serif;font-weight:300;letter-spacing:-.01em;font-size:clamp(22px,2.2vw,36px);line-height:1.3;max-width:900px}
-.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px)}
+.hero{position:relative;padding:22px var(--pad) 0}
+.hero .bar{display:flex;justify-content:space-between;margin-bottom:22px}
+.hero .frame{height:78vh;min-height:460px;overflow:hidden;border-radius:2px}
+.hero h1{white-space:nowrap;font-size:clamp(48px,12.2vw,250px);margin:-.42em 0 0 -.04em;position:relative;z-index:3;color:var(--ink);mix-blend-mode:normal}
+.hero .sub{display:flex;justify-content:space-between;align-items:flex-end;padding:20px 0 0;gap:20px}
+.hero .quote{text-align:center;flex:1;font-size:17px}
+section{padding:clamp(90px,13vw,220px) 0;position:relative}
+.head{display:flex;justify-content:space-between;margin-bottom:clamp(26px,3vw,48px);gap:20px}
+.big{font-size:clamp(80px,15vw,320px)}
+.h2{font-size:clamp(56px,8.4vw,176px)}
+.h3{font-size:clamp(38px,4.4vw,80px)}
+.lead{font-family:'Inter Tight',sans-serif;font-weight:300;font-size:clamp(22px,2.1vw,34px);line-height:1.28;letter-spacing:-.025em;max-width:880px}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,36px)}
 .c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c3{grid-column:span 3}.c12{grid-column:span 12}
-.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:10px}
-.ph{background:#f1f1ef;overflow:hidden}
-/* four days */
-.days{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,32px)}
-.day{border-top:2px solid currentColor;padding-top:14px;text-decoration:none}
+.cap{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:12px}
+.ph{background:#efefeb;overflow:hidden}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,40px)}
+.day{text-decoration:none}
+.day:nth-child(2){margin-top:90px}.day:nth-child(3){margin-top:30px}.day:nth-child(4){margin-top:130px}
 .day .t{display:flex;justify-content:space-between}
-.day h3{font-size:clamp(48px,5.4vw,104px);margin:26px 0 18px}
-.day:nth-child(even) h3{font-style:normal;font-weight:200}
-/* beats */
-.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px);margin-top:clamp(40px,5vw,80px)}
-.beat{border-top:1px solid #555;padding-top:14px}
-.beat p{font-size:clamp(17px,1.4vw,22px);line-height:1.45;margin-top:10px}
-/* scene cards */
-.scene{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,80px);padding:clamp(48px,6vw,96px) 0;border-top:1px solid var(--line)}
-.dark .scene{border-color:#333}
-.scene h3{font-size:clamp(48px,6vw,120px)}
-.scene .body{border-top:2px solid currentColor;padding-top:18px;font-size:16px;line-height:1.65}
-.scene .body p+p{margin-top:14px}
-.props{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
-.dark .props{border-color:#333}
-/* details grid */
-.det{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,32px)}
-.det div{border-top:2px solid currentColor;padding-top:14px}
-.det h4{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(28px,2.4vw,42px);line-height:1;letter-spacing:-.02em;margin:18px 0 14px}
-.det div:nth-child(even) h4{font-style:normal;font-weight:200}
-/* rooms index */
-.idx a{display:grid;grid-template-columns:80px 1fr auto;align-items:baseline;gap:20px;padding:18px 0;border-top:1px solid #444;text-decoration:none}
-.idx a:last-child{border-bottom:1px solid #444}
-.idx .n{color:#9b9b9b}
-.idx .nm{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,60px);line-height:1;letter-spacing:-.02em}
-.idx a:nth-child(even) .nm{font-style:normal;font-weight:200}
-.idx a:hover .nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-/* galleries */
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,20px)}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.2vw,20px)}
+.day h3{font-size:clamp(48px,5.6vw,108px);margin:18px 0 16px}
+.day:nth-child(even) h3{font-weight:200}
+.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,40px);margin-top:clamp(40px,5vw,80px)}
+.beat p{font-size:clamp(19px,1.5vw,24px);line-height:1.38;margin-top:8px;letter-spacing:-.02em}
+.scene{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,120px);padding:clamp(56px,7vw,120px) 0}
+.scene:nth-of-type(even){grid-template-columns:6fr 5fr}
+.scene:nth-of-type(even)>div:first-child{order:2}
+.scene h3{font-size:clamp(48px,6.2vw,124px)}
+.scene .body{padding-top:10px;font-size:18px;line-height:1.6;max-width:640px}
+.scene .body p+p{margin-top:16px}
+.props{margin-top:30px;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);line-height:1.8}
+.det{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,40px)}
+.det div:nth-child(even){margin-top:70px}
+.det h4{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:clamp(28px,2.4vw,44px);line-height:.98;letter-spacing:-.05em;margin:14px 0 12px}
+.det div:nth-child(even) h4{font-weight:200}
+.idx a{display:grid;grid-template-columns:80px 1fr auto;align-items:baseline;gap:20px;padding:14px 0;text-decoration:none}
+.idx .n{color:var(--mut)}
+.idx .nm{font-weight:800;font-size:clamp(32px,4vw,72px);line-height:1;letter-spacing:-.055em;transition:padding .3s}
+.idx a:nth-child(even) .nm{font-weight:200}
+.idx a:hover .nm{padding-left:24px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,32px)}
+.g3>figure:nth-child(3n+2){margin-top:110px}.g3>figure:nth-child(3n){margin-top:40px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,24px)}
+.g4>figure:nth-child(even){margin-top:60px}
 .ar32{aspect-ratio:3/2}.ar45{aspect-ratio:4/5}.ar11{aspect-ratio:1}.ar34{aspect-ratio:3/4}.ar169{aspect-ratio:16/9}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,32px)}
-.facts div{border-top:2px solid currentColor;padding-top:14px}
-.facts b{display:block;font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(36px,3.4vw,64px);line-height:1;letter-spacing:-.02em;margin:14px 0 8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,40px)}
+.facts b{display:block;font-weight:800;font-size:clamp(40px,3.8vw,72px);line-height:1;letter-spacing:-.055em;margin:12px 0 8px}
 .zones{width:100%;border-collapse:collapse}
-.zones td{padding:16px 12px 16px 0;border-top:1px solid var(--line);vertical-align:top}
-.zones td:first-child{width:16%}
-.zones td:nth-child(2){font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(22px,1.8vw,30px);line-height:1.15;width:34%}
-/* dress */
-.dress{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px) clamp(16px,2vw,32px)}
-.look{border-top:2px solid currentColor;padding-top:14px}
-.look .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+.zones td{padding:14px 16px 14px 0;vertical-align:baseline}
+.zones td:first-child{width:16%;font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--mut)}
+.zones td:nth-child(2){font-weight:800;font-size:clamp(22px,1.9vw,32px);line-height:1.1;letter-spacing:-.04em;width:36%}
+.dress{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,56px)}
+.look:nth-child(3n+2){margin-top:80px}
+.look .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px}
 .look .pair img{object-fit:contain;background:#fff;aspect-ratio:3/4;cursor:zoom-in}
-.sw{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1vw,16px)}
+.sw{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1.2vw,20px)}
 .sw.f6{grid-template-columns:repeat(6,1fr)}
+.sw figure:nth-child(even){margin-top:36px}
 .sw figure img{aspect-ratio:1;cursor:zoom-in}
-/* lightbox */
-#lb{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:100;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:4vh}
+.fl{position:absolute;z-index:4;pointer-events:none;height:auto;width:auto;object-fit:contain;will-change:transform;filter:saturate(.9)}
+#lb{position:fixed;inset:0;background:rgba(251,251,248,.97);z-index:100;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:4vh}
 #lb.on{display:flex}#lb img{max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain}
-footer{padding:80px 0 40px}
-@media(max-width:900px){.cols>*{grid-column:span 12!important}.days,.det,.facts{grid-template-columns:1fr 1fr}.beats{grid-template-columns:1fr}.scene{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.dress{grid-template-columns:1fr}.sw,.sw.f6{grid-template-columns:repeat(3,1fr)}.idx a{grid-template-columns:44px 1fr}.idx a span:last-child{display:none}.hero .sub{flex-direction:column;align-items:flex-start}}
+footer{padding:140px 0 50px;position:relative}
+@media(max-width:900px){.cols>*{grid-column:span 12!important}.days,.det,.facts{grid-template-columns:1fr 1fr}.day,.det div,.look,.g3>figure,.g4>figure,.sw figure{margin-top:0!important}.beats{grid-template-columns:1fr}.scene,.scene:nth-of-type(even){grid-template-columns:1fr}.scene>div:first-child{order:0!important}.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}.dress{grid-template-columns:1fr}.sw,.sw.f6{grid-template-columns:repeat(3,1fr)}.idx a{grid-template-columns:44px 1fr}.idx a span:last-child{display:none}.hero .sub{flex-direction:column;align-items:flex-start}.fl{transform:scale(.6)}}
 </style>
 </head>
 <body>
@@ -110,8 +99,7 @@ footer{padding:80px 0 40px}
 </nav>
 
 <header class="hero">
-<div class="frame"><img src="/na-kvareli-k4v7/img/kv.jpg" alt=""></div>
-<div class="bar lbl"><span>RUNO PRESENTS</span><span>A wedding in four elements</span><span>14—17.07.2027</span></div>
+<div class="bar lbl"><span>RUNO PRESENTS</span><span>A wedding in four elements</span><span>14—17.07.2027</span></div><div class="frame"><img src="/na-kvareli-k4v7/img/kv.jpg" alt=""></div>
 <div>
 <h1 class="serif">Николай <i>и</i> Анна</h1>
 <div class="sub lbl"><span>Kvareli Lake Resort · Кахетия</span><span class="quote" style="text-transform:none;letter-spacing:0">— Мы готовим не свадьбу, а путешествие.</span><span>Земля / Воздух / Огонь / Вода</span></div>
@@ -119,7 +107,7 @@ footer{padding:80px 0 40px}
 </header>
 
 <!-- concept -->
-<section id="concept"><div class="wrap">
+<section id="concept"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-cosmos.png" alt="" style="right:2%;top:-120px;width:200px" data-s="-0.12">
 <div class="head lbl"><span>SC. 00 — Концепция</span><span class="mut">00:00:00:00</span></div>
 <div class="cols">
 <div class="c7"><h2 class="serif h2">Четыре дня,<br><i>четыре стихии</i></h2>
@@ -129,7 +117,7 @@ footer{padding:80px 0 40px}
 </div></div></section>
 
 <!-- four days -->
-<section id="days" style="padding-top:0"><div class="wrap">
+<section id="days" style="padding-top:0"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-grass.png" alt="" style="left:-30px;top:40%;width:150px;transform:rotate(-8deg)" data-s="0.08">
 <div class="head lbl"><span>SC. 00 — Программа</span><span class="mut">14—17.07.2027</span></div>
 <div class="days">
 <a class="day" href="#earth"><div class="t lbl"><span>SC. 01</span><span class="mut">14.07</span></div><h3 class="serif">Земля</h3><p>Заезд. Первый ужин в грузинском ресторане и на веранде.</p></a>
@@ -139,7 +127,7 @@ footer{padding:80px 0 40px}
 </div></div></section>
 
 <!-- earth -->
-<section id="earth" class="dark"><div class="wrap">
+<section id="earth"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-twig.png" alt="" style="right:6%;top:-60px;width:170px" data-s="-0.1">
 <div class="head lbl"><span>SC. 01 — Земля</span><span class="mut">14.07.2027</span></div>
 <h2 class="serif big">Земля</h2>
 <div class="cols" style="margin-top:48px">
@@ -152,7 +140,7 @@ footer{padding:80px 0 40px}
 </div></div></section>
 
 <!-- air -->
-<section id="air" class="dark" style="border-top:1px solid #222"><div class="wrap">
+<section id="air"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-gyps.png" alt="" style="right:-20px;top:-160px;width:300px" data-s="-0.18">
 <div class="head lbl"><span>SC. 02 — Воздух</span><span class="mut">15.07.2027</span></div>
 <h2 class="serif big"><i>Воздух</i></h2>
 <p class="lbl" style="margin-top:40px">15 июля · День свадьбы</p>
@@ -168,7 +156,7 @@ footer{padding:80px 0 40px}
 </div>
 </div></section>
 
-<section id="air-details"><div class="wrap">
+<section id="air-details"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-delph.png" alt="" style="left:-10px;bottom:-140px;width:130px" data-s="0.1">
 <div class="head lbl"><span>SC. 02 — Воздух / детали</span><span class="mut">15.07.2027</span></div>
 <div class="cols"><div class="c6"><h2 class="serif h2">Всё, что<br><i>летает</i></h2></div>
 <div class="c6"><p class="lead">В декоре и идеях - всё, что связано с воздухом: перья, птица в клетке, лёгкие ткани, мыльные пузыри.</p></div></div>
@@ -190,7 +178,7 @@ footer{padding:80px 0 40px}
 </div></section>
 
 <!-- rooms -->
-<section id="rooms" class="dark"><div class="wrap">
+<section id="rooms"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-parsley.png" alt="" style="right:3%;top:120px;width:240px" data-s="-0.14">
 <div class="head lbl"><span>SC. 02 — Воздух / комнаты</span><span class="mut">15.07.2027 · вечер</span></div>
 <h2 class="serif big"><i>Комнаты</i></h2>
 <p class="lead" style="margin:40px 0 56px">Пять комнат, которые гости открывают в течение вечера. Каждая - маленькая история о Николае и Анне.</p>
@@ -229,7 +217,7 @@ footer{padding:80px 0 40px}
 </div></section>
 
 <!-- first dance -->
-<section id="dance" class="dark" style="border-top:1px solid #222"><div class="wrap">
+<section id="dance"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-peony.png" alt="" style="right:4%;top:40px;width:200px" data-s="-0.08">
 <div class="head lbl"><span>SC. 02 — Воздух / финал вечера</span><span class="mut">15.07.2027 · ночь</span></div>
 <div class="cols">
 <div class="c5"><p class="lbl mut">После ужина · у воды</p><h2 class="serif h2" style="margin-top:16px">Первый<br>танец<br><i>у воды</i></h2><p class="lead" style="margin-top:32px">Фортепиано, свет и салют над озером.</p></div>
@@ -242,7 +230,7 @@ footer{padding:80px 0 40px}
 </div></div></section>
 
 <!-- fire -->
-<section id="fire" class="dark" style="border-top:1px solid #222"><div class="wrap">
+<section id="fire"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-chamomile.png" alt="" style="right:12%;top:-110px;width:130px" data-s="-0.12">
 <div class="head lbl"><span>SC. 03 — Огонь</span><span class="mut">16.07.2027</span></div>
 <h2 class="serif big">Огонь</h2>
 <p class="lbl" style="margin-top:40px">16 июля · День огня</p>
@@ -253,7 +241,7 @@ footer{padding:80px 0 40px}
 </div></div></section>
 
 <!-- water -->
-<section id="water" class="dark" style="border-top:1px solid #222"><div class="wrap">
+<section id="water"><div class="wrap">
 <div class="head lbl"><span>SC. 04 — Вода</span><span class="mut">17.07.2027</span></div>
 <h2 class="serif big"><i>Вода</i></h2>
 <p class="lbl" style="margin-top:40px">17 июля · День отъезда</p>
@@ -261,7 +249,7 @@ footer{padding:80px 0 40px}
 </div></section>
 
 <!-- venue -->
-<section id="venue"><div class="wrap">
+<section id="venue"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-cosmos.png" alt="" style="left:-40px;top:-80px;width:170px;transform:scaleX(-1)" data-s="0.1">
 <div class="head lbl"><span>Площадка</span><span class="mut">Kvareli Lake Resort · Кахетия</span></div>
 <div class="cols"><div class="c8"><h2 class="serif h2">Kvareli<br><i>Lake Resort</i></h2></div>
 <div class="c4"><p style="margin-top:12px">Современный курорт среди 300 гектаров леса и гор, с видом на Алазанскую долину. Все гости живут в одном месте, все дни программы проходят на его территории и вокруг озера.</p></div></div>
@@ -309,7 +297,7 @@ footer{padding:80px 0 40px}
 </div></section>
 
 <!-- dress -->
-<section id="dress" style="border-top:1px solid var(--line)"><div class="wrap">
+<section id="dress"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-gyps.png" alt="" style="right:-60px;top:-140px;width:260px" data-s="-0.15">
 <div class="head lbl"><span>Платье невесты</span><span class="mut">Situationist</span></div>
 <div class="cols"><div class="c8"><h2 class="serif h2">Situationist<br><i>для Анны</i></h2></div>
 <div class="c4"><p style="margin-top:12px">Эскизы платья от Situationist: шесть вариантов силуэта, каждый - вид спереди и со спины. Ниже - варианты тканей и кружева.</p></div></div>
@@ -344,7 +332,7 @@ footer{padding:80px 0 40px}
 </div></section>
 
 <!-- mood -->
-<section id="mood" style="border-top:1px solid var(--line)"><div class="wrap">
+<section id="mood"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-grass.png" alt="" style="right:8%;top:-160px;width:160px" data-s="-0.12">
 <div class="head lbl"><span>Настроение</span><span class="mut">флористика и свет</span></div>
 <div class="cols"><div class="c7"><h2 class="serif h2">Луг<br><i>у воды</i></h2></div>
 <div class="c5"><p style="margin-top:12px">Луговые травы и белые цветы, которые растут прямо из земли: у пирса, вдоль дорожек, вокруг стола. Цветы - как отдельные жесты, будто выросли сами там, где их не ждёшь. Природа вокруг дикая, а всё, что сделано руками, - безупречно.</p></div></div>
@@ -363,7 +351,7 @@ footer{padding:80px 0 40px}
 <p class="cap" style="margin-top:14px">флористика - мудборд художницы</p>
 </div></section>
 
-<footer class="dark"><div class="wrap">
+<footer><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-peony.png" alt="" style="right:10%;top:-120px;width:180px" data-s="-0.06">
 <div class="head lbl"><span>RUNO · creative bureau · Tbilisi</span><span class="mut">weareruno.com</span></div>
 <h2 class="serif h2">Николай <i>и</i> Анна</h2>
 <div class="cols" style="margin-top:48px"><div class="c6 lbl">14—17.07.2027 · Kvareli Lake Resort</div><div class="c6 lbl mut" style="text-align:right">anna@weareruno.com · +995 555 21 22 16</div></div>
@@ -380,6 +368,7 @@ const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const hero=document.querySelector('.hero');
 function upd(){const y=scrollY;nav.classList.toggle('hide',y<hero.offsetHeight*.6);let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))}
 addEventListener('scroll',upd,{passive:true});upd();
+const fls=[...document.querySelectorAll('.fl')];function par(){fls.forEach(f=>{const r=f.parentElement.getBoundingClientRect();const base=f.dataset.b||(f.dataset.b=getComputedStyle(f).transform==='none'?'':getComputedStyle(f).transform);const y=(r.top+r.height/2-innerHeight/2)*parseFloat(f.dataset.s);f.style.transform=(base?base+' ':'')+'translateY('+y.toFixed(1)+'px)'})}addEventListener('scroll',par,{passive:true});par();
 </script>
 </body>
 </html>
