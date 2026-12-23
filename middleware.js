@@ -3,6 +3,7 @@
 export const config = {
   matcher: [
     '/na-(.*)',
+    '/anya(.*)',
     '/wedding',
     '/wedding/(.*)',
     '/designers',

@@ -39,6 +39,10 @@
     {
       "source": "/na-mood-x7m2",
       "destination": "/na-mood-x7m2/index.html"
+    },
+    {
+      "source": "/anya(\\+|%2B|%2b)kolya",
+      "destination": "/na-kvareli-k4v7/index.html"
     }
   ],
   "redirects": [
