@@ -87,11 +87,14 @@ section{padding:clamp(90px,13vw,220px) 0;position:relative}
 .fl{position:absolute;z-index:4;pointer-events:none;height:auto;width:auto;object-fit:contain;will-change:transform;filter:saturate(.9)}
 /* text always sits above the floating flowers, photos stay below them */
 .hero .sub,.head,.wrap .serif,.wrap p,.wrap h4,.lbl,.cap,.idx a,.zones,.facts b{position:relative;z-index:5}
+.elhead{display:flex;align-items:flex-end;gap:clamp(10px,3vw,60px)}
+.elsym{width:auto;height:clamp(160px,22vw,380px);object-fit:contain;flex:none;margin-bottom:-.2em}
+.daysym{width:auto;height:150px;object-fit:contain;margin:26px 0 -6px;object-position:left}
 #lb{position:fixed;inset:0;background:rgba(251,251,248,.97);z-index:100;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:4vh}
 #lb.on{display:flex}#lb img{max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain}
 footer{padding:140px 0 50px;position:relative}
 @media(max-width:900px){.cols>*{grid-column:span 12!important}.days,.det,.facts{grid-template-columns:1fr 1fr}.day,.det div,.look,.g3>figure,.g4>figure,.sw figure{margin-top:0!important}.beats{grid-template-columns:1fr}.scene,.scene:nth-of-type(even){grid-template-columns:1fr}.scene>div:first-child{order:0!important}.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}.dress{grid-template-columns:1fr}.sw,.sw.f6{grid-template-columns:repeat(3,1fr)}.idx a{grid-template-columns:44px 1fr}.idx a span:last-child{display:none}.hero .sub{flex-direction:column;align-items:flex-start}}
-@media(max-width:900px){.fl{width:96px!important;opacity:.8}.fl[style*="left:"]{left:-66px!important}}
+@media(max-width:900px){.fl{width:96px!important;opacity:.8}.fl[style*="left:"]{left:-66px!important}.elhead{flex-wrap:wrap}.elsym{height:120px!important}.daysym{height:90px!important}}
 </style>
 </head>
 <body>
@@ -123,43 +126,44 @@ footer{padding:140px 0 50px;position:relative}
 <section id="days" style="padding-top:0"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-grass.png" alt="" style="left:-30px;top:40%;width:150px;transform:rotate(-8deg)" data-s="0.08">
 <div class="head lbl"><span>SC. 00 — Программа</span><span class="mut">14—17.07.2027</span></div>
 <div class="days">
-<a class="day" href="#earth"><div class="t lbl"><span>SC. 01</span><span class="mut">14.07</span></div><h3 class="serif">Земля</h3><p>Заезд. Первый ужин в грузинском ресторане и на веранде.</p></a>
-<a class="day" href="#air"><div class="t lbl"><span>SC. 02</span><span class="mut">15.07</span></div><h3 class="serif">Воздух</h3><p>Пул-пати с поздним завтраком, церемония на пирсе, ужин на веранде над долиной, первый танец у воды.</p></a>
-<a class="day" href="#fire"><div class="t lbl"><span>SC. 03</span><span class="mut">16.07</span></div><h3 class="serif">Огонь</h3><p>На лодках через озеро, пешком к хинкальному домику. Гриль, гитара, костёр.</p></a>
-<a class="day" href="#water"><div class="t lbl"><span>SC. 04</span><span class="mut">17.07</span></div><h3 class="serif">Вода</h3><p>Отъезд гостей.</p></a>
+<a class="day" href="#earth"><div class="t lbl"><span>SC. 01</span><span class="mut">14.07</span></div><img class="daysym" src="/na-kvareli-k4v7/img/el-earth.png" alt=""><h3 class="serif">Земля</h3><p>Заезд. Первый ужин в грузинском ресторане и на веранде.</p></a>
+<a class="day" href="#air"><div class="t lbl"><span>SC. 02</span><span class="mut">15.07</span></div><img class="daysym" src="/na-kvareli-k4v7/img/el-air.png" alt=""><h3 class="serif">Воздух</h3><p>Пул-пати с поздним завтраком, церемония на пирсе, ужин на веранде над долиной, первый танец у воды.</p></a>
+<a class="day" href="#fire"><div class="t lbl"><span>SC. 03</span><span class="mut">16.07</span></div><img class="daysym" src="/na-kvareli-k4v7/img/el-fire.png" alt=""><h3 class="serif">Огонь</h3><p>На лодках через озеро, пешком к хинкальному домику. Гриль, гитара, костёр.</p></a>
+<a class="day" href="#water"><div class="t lbl"><span>SC. 04</span><span class="mut">17.07</span></div><img class="daysym" src="/na-kvareli-k4v7/img/el-water.png" alt=""><h3 class="serif">Вода</h3><p>Отъезд гостей.</p></a>
 </div></div></section>
 
 <!-- earth -->
-<section id="earth"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-twig.png" alt="" style="right:6%;top:-60px;width:170px" data-s="-0.1">
+<section id="earth"><div class="wrap">
 <div class="head lbl"><span>SC. 01 — Земля</span><span class="mut">14.07.2027</span></div>
-<h2 class="serif big">Земля</h2>
-<div class="cols" style="margin-top:48px">
-<div class="c5"><p class="lbl">14 июля · День приезда</p><p class="lead" style="margin-top:20px">Гости приезжают, знакомятся и садятся за один стол.</p></div>
-<div class="c7"><div class="beats" style="margin-top:0;grid-template-columns:1fr 1fr">
+<div class="elhead"><h2 class="serif big">Земля</h2><img class="elsym" src="/na-kvareli-k4v7/img/el-earth.png" alt="" data-s="-.06"></div>
+<p class="lbl" style="margin-top:28px">14 июля · День приезда</p>
+<div class="cols" style="margin-top:40px">
+<div class="c5"><p class="lead">Гости приезжают, заселяются и вечером садятся за один стол в грузинском корпусе.</p>
+<div class="beats" style="grid-template-columns:1fr;margin-top:40px">
 <div class="beat"><span class="lbl mut">День</span><p>Заезд в Kvareli Lake Resort.</p></div>
-<div class="beat"><span class="lbl mut">Вечер</span><p>Первый ужин в грузинском ресторане и на веранде.</p></div>
+<div class="beat"><span class="lbl mut">Вечер</span><p>Первый ужин в грузинском ресторане и на его веранде. Над верандой - гирлянды из тёплых лампочек.</p></div></div></div>
+<div class="c7"><div class="ph ar32"><img src="/na-kvareli-k4v7/img/kv-ge-facade.jpg" alt=""></div><p class="cap">грузинский корпус · Kvareli Lake Resort</p></div>
 </div>
-<figure style="margin-top:32px"><div class="ph ar169"><img src="/na-kvareli-k4v7/img/venue-3.jpg" alt=""></div><figcaption class="cap">ресторан · Kvareli Lake Resort</figcaption></figure></div>
-</div></div></section>
-
-<!-- air -->
-<section id="air"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-gyps.png" alt="" style="right:-20px;top:-160px;width:300px" data-s="-0.18">
-<div class="head lbl"><span>SC. 02 — Воздух</span><span class="mut">15.07.2027</span></div>
-<h2 class="serif big"><i>Воздух</i></h2>
-<p class="lbl" style="margin-top:40px">15 июля · День свадьбы</p>
-<div class="beats">
-<div class="beat"><span class="lbl mut">Днём</span><p>Пул-пати с поздним завтраком.</p></div>
-<div class="beat"><span class="lbl mut">Церемония</span><p>На пирсе, над водой.</p></div>
-<div class="beat"><span class="lbl mut">Вечер</span><p>Ужин на веранде с видом на долину, европейский корпус. После ужина - первый танец у воды.</p></div>
-</div>
-<div class="g3" style="margin-top:56px">
-<figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/pier.jpg" alt=""></div><figcaption class="cap">пирс · церемония</figcaption></figure>
-<figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/venue-4.jpg" alt=""></div><figcaption class="cap">веранда над долиной · ужин</figcaption></figure>
-<figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/gyps.jpg" alt=""></div><figcaption class="cap">настроение дня</figcaption></figure>
+<div class="g3" style="margin-top:60px">
+<figure><div class="ph ar34"><img src="/na-kvareli-k4v7/img/kv-ge-int1.jpg" alt="" loading="lazy"></div><figcaption class="cap">грузинский ресторан · Kvareli Lake Resort</figcaption></figure>
+<figure><div class="ph ar34"><img src="/na-kvareli-k4v7/img/kv-ge-veranda.jpg" alt="" loading="lazy"></div><figcaption class="cap">веранда грузинского ресторана · Kvareli Lake Resort</figcaption></figure>
+<figure><div class="ph ar34"><img src="/na-kvareli-k4v7/img/ref-lights.jpg" alt="" loading="lazy"></div><figcaption class="cap">гирлянды над столом · референс</figcaption></figure>
 </div>
 </div></section>
 
-<section id="air-details"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-delph.png" alt="" style="left:-10px;bottom:-140px;width:130px" data-s="0.1">
+<!-- air -->
+<section id="air"><div class="wrap">
+<div class="head lbl"><span>SC. 02 — Воздух</span><span class="mut">15.07.2027</span></div>
+<div class="elhead"><h2 class="serif big"><i>Воздух</i></h2><img class="elsym" src="/na-kvareli-k4v7/img/el-air.png" alt="" data-s="-.06"></div>
+<p class="lbl" style="margin-top:28px">15 июля · День свадьбы</p>
+<div class="g3" style="margin-top:56px">
+<div><figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/ref-pool.jpg" alt="" loading="lazy"></div><figcaption class="cap">днём · пул-пати с поздним завтраком · референс</figcaption></figure><p style="margin-top:14px">Белые диваны у бассейна, цветы, поздний завтрак. День начинается без спешки.</p></div>
+<div><figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/pier.jpg" alt="" loading="lazy"></div><figcaption class="cap">церемония · пирс над водой</figcaption></figure><p style="margin-top:14px">Церемония на пирсе, над водой. Гости сидят на берегу, вокруг - луговые цветы.</p></div>
+<div><figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/kv-eu-terrace.jpg" alt="" loading="lazy"></div><figcaption class="cap">вечер · терраса европейского корпуса · Kvareli Lake Resort</figcaption></figure><p style="margin-top:14px">Ужин на веранде с видом на Алазанскую долину, европейский корпус. После ужина - первый танец у воды.</p></div>
+</div>
+</div></section>
+
+<section id="air-details"><div class="wrap">
 <div class="head lbl"><span>SC. 02 — Воздух / детали</span><span class="mut">15.07.2027</span></div>
 <div class="cols"><div class="c6"><h2 class="serif h2">Всё, что<br><i>летает</i></h2></div>
 <div class="c6"><p class="lead">В декоре и идеях - всё, что связано с воздухом: перья, птица в клетке, лёгкие ткани, мыльные пузыри.</p></div></div>
@@ -169,17 +173,17 @@ footer{padding:140px 0 50px;position:relative}
 <div><span class="lbl">03</span><h4>Колокольчики</h4><p>Вместо аплодисментов - звон колокольчиков, хотя бы на церемонии. Продумаем, как крепить их изящно.</p></div>
 <div><span class="lbl">04</span><h4>Самолётики</h4><p>Бумажные самолётики вместо конфетти: все запускают их в фотографа.</p></div>
 </div>
-
-<article class="scene" style="margin-top:72px">
-<div><p class="lbl mut">Велком · вместо книги пожеланий</p><h3 class="serif" style="margin-top:16px">Воздушный<br><i>змей</i></h3></div>
+<article class="scene">
+<div><p class="lbl mut">Велком · вместо книги пожеланий</p><h3 class="serif" style="margin-top:16px">Воздушный<br><i>змей</i></h3><div class="ph ar45" style="margin-top:36px;max-width:420px"><img src="/na-kvareli-k4v7/img/ref-kites.jpg" alt="" loading="lazy"></div><p class="cap">змеи над лугом · референс</p></div>
 <div class="body"><p>Вместо банальной книги с пожеланиями мы готовим воздушного змея, на котором гости оставляют свои пожелания в зоне велкома. Змея Анна и Николай заберут с собой домой.</p><p>Зону велкома украшают змеи попроще - их можно запустить в воздух всем желающим.</p><p class="props">ЗОНА: велком<br>РЕКВИЗИТ: большой змей для пожеланий, маркеры, несколько змеев для запуска</p></div>
 </article>
+
 <article class="scene">
-<div><p class="lbl mut">Велком · игра-знакомство</p><h3 class="serif" style="margin-top:16px">Веера<br><i>с секретами</i></h3></div>
+<div><p class="lbl mut">Велком · игра-знакомство</p><h3 class="serif" style="margin-top:16px">Веера<br><i>с секретами</i></h3><div class="ph ar45" style="margin-top:36px;max-width:420px"><img src="/na-kvareli-k4v7/img/ref-fans.jpg" alt="" loading="lazy"></div><p class="cap">веера у гостей · референс</p></div>
 <div class="body"><p>Для каждого гостя готовим веер с необычным фактом о нём. На велкоме веера раздают вперемешку, поэтому сначала каждому достаётся чужой.</p><p>Задача - по факту найти настоящего владельца и вручить ему веер. Для этого придётся ходить и знакомиться с другими гостями.</p><p class="props">ЗОНА: велком<br>РЕКВИЗИТ: веер на каждого гостя, факты собираем заранее</p></div>
 </article>
-</div></section>
 
+</div></section>
 <!-- rooms -->
 <section id="rooms"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-parsley.png" alt="" style="right:3%;top:120px;width:240px" data-s="-0.14">
 <div class="head lbl"><span>SC. 02 — Воздух / комнаты</span><span class="mut">15.07.2027 · вечер</span></div>
@@ -193,12 +197,12 @@ footer{padding:140px 0 50px;position:relative}
 <a href="#r5"><span class="n lbl">05</span><span class="nm">Love is in the air</span><span class="lbl mut">парфюмер</span></a>
 </div>
 
-<article class="scene" id="r1" style="margin-top:72px">
-<div><p class="lbl mut">Комната 01</p><h3 class="serif" style="margin-top:16px">Свадебная<br><i>почта</i></h3></div>
+<article class="scene" id="r1">
+<div><p class="lbl mut">Комната 01</p><h3 class="serif" style="margin-top:16px">Свадебная<br><i>почта</i></h3><div class="ph ar45" style="margin-top:36px;max-width:420px"><img src="/na-kvareli-k4v7/img/ref-wax.jpg" alt="" loading="lazy"></div><p class="cap">сургуч и письма · референс</p></div>
 <div class="body"><p>Комната превращается в небольшое почтовое отделение, где гостей встречает почтмейстер. На столах - бумага, перьевые ручки, конверты, ленты и сургучная печать с инициалами пары. Здесь можно написать пожелание, запечатать его и вместе с подарочным конвертом опустить в почтовый ящик Николая и Анны.</p><p>В ответ гость получает конверт, который пара приготовила для каждого гостя, пары или семьи: личное письмо с воспоминанием, благодарностью или общей шуткой.</p><p class="props">ПЕРСОНАЖ: почтмейстер<br>РАБОТАЕТ: с велкома до 22:00<br>РЕКВИЗИТ: почтовый ящик, сургуч с инициалами, ответные письма от пары</p></div>
 </article>
 <article class="scene" id="r2">
-<div><p class="lbl mut">Комната 02</p><h3 class="serif" style="margin-top:16px">Номер<br><i>2047</i></h3></div>
+<div><p class="lbl mut">Комната 02</p><h3 class="serif" style="margin-top:16px">Номер<br><i>2047</i></h3><div class="ph ar45" style="margin-top:36px;max-width:420px"><img src="/na-kvareli-k4v7/img/ref-tea.jpg" alt="" loading="lazy"></div><p class="cap">фарфоровое чаепитие · референс</p></div>
 <div class="body"><p>За дверью номера 2047 Николай и Анна отмечают двадцатую годовщину - фарфоровую свадьбу. Два актёра в образах пары пьют чай, обсуждают планы и вспоминают день, который для гостей происходит прямо сейчас. Они живут в своей истории и не замечают тех, кто наблюдает.</p><p>В сцене - знакомые вещи: свадебный колокольчик, воздушный змей. Диалоги строятся на реальных привычках и историях пары: «а помнишь, кто выиграл первый кусочек торта?»</p><p class="props">ПЕРСОНАЖИ: два актёра в образах пары<br>НА ВЫХОДЕ: фарфоровая птица - сувенир из будущего</p></div>
 </article>
 <article class="scene" id="r3">
@@ -206,11 +210,11 @@ footer{padding:140px 0 50px;position:relative}
 <div class="body"><p>Комната оформлена как фотостудия. Гостей встречает оператор и предлагает оставить паре личное видеопоздравление в обмен на снимок на плёнку. Можно зайти одному, вдвоём или небольшой компанией. На столе - карточки с вопросами и темами для тех, кому нужна подсказка.</p><p>Из записей после свадьбы собирается фильм с поздравлениями от близких. Снимок на память фотограф делает только тем, кто записал поздравление.</p><p class="props">ПЕРСОНАЖИ: оператор, фотограф<br>ПОСЛЕ СВАДЬБЫ: фильм из поздравлений</p></div>
 </article>
 <article class="scene" id="r4">
-<div><p class="lbl mut">Комната 04</p><h3 class="serif" style="margin-top:16px">Воздушные<br><i>сюрпризы</i></h3></div>
+<div><p class="lbl mut">Комната 04</p><h3 class="serif" style="margin-top:16px">Воздушные<br><i>сюрпризы</i></h3><div class="ph ar45" style="margin-top:36px;max-width:420px"><img src="/na-kvareli-k4v7/img/ref-balloons.jpg" alt="" loading="lazy"></div><p class="cap">комната с шарами · референс</p></div>
 <div class="body"><p>Комната заполнена воздушными шарами разных размеров, среди которых живёт их смотритель. Он предлагает каждому гостю выбрать один шар и узнать, что тот скрывает.</p><p>Внутри - записка с подарком, коротким заданием, предсказанием или секретом о паре. Шар лопают, и смотритель помогает получить подарок или выполнить задание прямо в комнате. Некоторые задания объединяют нескольких гостей.</p><p class="props">ПЕРСОНАЖ: смотритель шаров<br>РЕКВИЗИТ: шары с записками, подарки, задания</p></div>
 </article>
 <article class="scene" id="r5">
-<div><p class="lbl mut">Комната 05</p><h3 class="serif" style="margin-top:16px">Love is<br><i>in the air</i></h3></div>
+<div><p class="lbl mut">Комната 05</p><h3 class="serif" style="margin-top:16px">Love is<br><i>in the air</i></h3><div class="ph ar45" style="margin-top:36px;max-width:420px"><img src="/na-kvareli-k4v7/img/ref-perfume.jpg" alt="" loading="lazy"></div><p class="cap">парфюмерный бар · референс</p></div>
 <div class="body"><p>Комната, в которой гостей встречает парфюмер. Здесь можно собрать свой аромат - в подарок себе или Николаю и Анне.</p><p class="props">ПЕРСОНАЖ: парфюмер</p></div>
 </article>
 <article class="scene">
@@ -220,35 +224,46 @@ footer{padding:140px 0 50px;position:relative}
 </div></section>
 
 <!-- first dance -->
-<section id="dance"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-peony.png" alt="" style="right:4%;top:40px;width:200px" data-s="-0.08">
+<section id="dance"><div class="wrap">
 <div class="head lbl"><span>SC. 02 — Воздух / финал вечера</span><span class="mut">15.07.2027 · ночь</span></div>
 <div class="cols">
 <div class="c5"><p class="lbl mut">После ужина · у воды</p><h2 class="serif h2" style="margin-top:16px">Первый<br>танец<br><i>у воды</i></h2><p class="lead" style="margin-top:32px">Фортепиано, свет и салют над озером.</p></div>
-<div class="c7"><div class="beats" style="grid-template-columns:1fr;margin-top:0">
+<div class="c7"><div class="beats" style="grid-template-columns:1fr 1fr;margin-top:0">
 <div class="beat"><span class="lbl mut">01</span><p>Ужин заканчивается. Гости выходят к воде - там в луче света их уже ждёт пианист.</p></div>
 <div class="beat"><span class="lbl mut">02</span><p>Вокруг светится лес, на воде мерцают огни. Гости рассаживаются.</p></div>
 <div class="beat"><span class="lbl mut">03</span><p>Николай и Анна танцуют в лучах света под живое фортепиано.</p></div>
 <div class="beat"><span class="lbl mut">04</span><p>На последних нотах над озером запускается салют.</p></div>
-</div></div>
-</div></div></section>
+</div></div></div>
+<div class="cols" style="margin-top:60px">
+<div class="c7"><figure><div class="ph ar32"><img src="/na-kvareli-k4v7/img/ref-piano.jpg" alt="" loading="lazy"></div><figcaption class="cap">рояль у воды ночью · референс</figcaption></figure></div>
+<div class="c5" style="margin-top:120px"><figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/ref-fireworks.jpg" alt="" loading="lazy"></div><figcaption class="cap">салют над озером · референс</figcaption></figure></div>
+</div>
+</div></section>
 
 <!-- fire -->
-<section id="fire"><div class="wrap"><img class="fl" src="/na-kvareli-k4v7/img/fl-chamomile.png" alt="" style="right:12%;top:-110px;width:130px" data-s="-0.12">
+<section id="fire"><div class="wrap">
 <div class="head lbl"><span>SC. 03 — Огонь</span><span class="mut">16.07.2027</span></div>
-<h2 class="serif big">Огонь</h2>
-<p class="lbl" style="margin-top:40px">16 июля · День огня</p>
+<div class="elhead"><h2 class="serif big">Огонь</h2><img class="elsym" src="/na-kvareli-k4v7/img/el-fire.png" alt="" data-s="-.06"></div>
+<p class="lbl" style="margin-top:28px">16 июля · День огня</p>
 <div class="beats">
 <div class="beat"><span class="lbl mut">Днём</span><p>На лодках через озеро.</p></div>
 <div class="beat"><span class="lbl mut">Дальше</span><p>Пешком к хинкальному домику.</p></div>
 <div class="beat"><span class="lbl mut">Вечер</span><p>Гриль-пати, гитара и костёр.</p></div>
-</div></div></section>
+</div>
+<div class="g3" style="margin-top:56px">
+<figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/ref-boats.jpg" alt="" loading="lazy"></div><figcaption class="cap">лодки у причала · референс</figcaption></figure>
+<figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/kv-corner.jpg" alt="" loading="lazy"></div><figcaption class="cap">Georgian Corner у озера · Kvareli Lake Resort</figcaption></figure>
+<figure><div class="ph ar45"><img src="/na-kvareli-k4v7/img/ref-bonfire.jpg" alt="" loading="lazy"></div><figcaption class="cap">костёр и гитара · референс</figcaption></figure>
+</div>
+</div></section>
 
 <!-- water -->
 <section id="water"><div class="wrap">
 <div class="head lbl"><span>SC. 04 — Вода</span><span class="mut">17.07.2027</span></div>
-<h2 class="serif big"><i>Вода</i></h2>
-<p class="lbl" style="margin-top:40px">17 июля · День отъезда</p>
-<div class="beats"><div class="beat"><span class="lbl mut">Утро</span><p>Отъезд гостей.</p></div></div>
+<div class="elhead"><h2 class="serif big"><i>Вода</i></h2><img class="elsym" src="/na-kvareli-k4v7/img/el-water.png" alt="" data-s="-.06"></div>
+<p class="lbl" style="margin-top:28px">17 июля · День отъезда</p>
+<div class="cols" style="margin-top:40px"><div class="c5"><div class="beats" style="grid-template-columns:1fr;margin-top:0"><div class="beat"><span class="lbl mut">Утро</span><p>Отъезд гостей.</p></div></div></div>
+<div class="c7"><figure><div class="ph ar32"><img src="/na-kvareli-k4v7/img/venue-5.jpg" alt="" loading="lazy"></div><figcaption class="cap">озеро Кварели</figcaption></figure></div></div>
 </div></section>
 
 <!-- venue -->
@@ -270,6 +285,11 @@ footer{padding:140px 0 50px;position:relative}
 <figure><div class="ph ar32"><img src="/na-kvareli-k4v7/img/venue-2.jpg" alt=""></div><figcaption class="cap">галерея</figcaption></figure>
 </div>
 
+<h3 class="serif h3" style="margin-top:96px">Два <i>корпуса</i></h3>
+<div class="cols" style="margin-top:28px">
+<div class="c6"><figure><div class="ph ar32"><img src="/na-kvareli-k4v7/img/kv-ge-terrace.jpg" alt="" loading="lazy"></div><figcaption class="cap">грузинский корпус · терраса</figcaption></figure><p style="margin-top:12px">Грузинский корпус: грузинский ресторан с верандой. Здесь проходит первый ужин.</p></div>
+<div class="c6" style="margin-top:90px"><figure><div class="ph ar32"><img src="/na-kvareli-k4v7/img/kv-eu-int.jpg" alt="" loading="lazy"></div><figcaption class="cap">европейский корпус · ресторан</figcaption></figure><p style="margin-top:12px">Европейский корпус: европейский ресторан и терраса с видом на долину. Здесь ужин в день свадьбы.</p></div>
+</div>
 <h3 class="serif h3" style="margin-top:96px">Раскладка <i>по зонам</i></h3>
 <table class="zones" style="margin-top:28px">
 <tr><td class="lbl">14.07 · Земля</td><td>Первый ужин</td><td>Грузинский ресторан и веранда</td></tr>
@@ -371,7 +391,7 @@ const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const hero=document.querySelector('.hero');
 function upd(){const y=scrollY;nav.classList.toggle('hide',y<hero.offsetHeight*.6);let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))}
 addEventListener('scroll',upd,{passive:true});upd();
-const fls=[...document.querySelectorAll('.fl')];function par(){fls.forEach(f=>{const r=f.parentElement.getBoundingClientRect();const base=f.dataset.b||(f.dataset.b=getComputedStyle(f).transform==='none'?'':getComputedStyle(f).transform);const y=(r.top+r.height/2-innerHeight/2)*parseFloat(f.dataset.s);f.style.transform=(base?base+' ':'')+'translateY('+y.toFixed(1)+'px)'})}addEventListener('scroll',par,{passive:true});par();
+const fls=[...document.querySelectorAll('.fl,.elsym')];function par(){fls.forEach(f=>{const r=f.parentElement.getBoundingClientRect();const base=f.dataset.b||(f.dataset.b=getComputedStyle(f).transform==='none'?'':getComputedStyle(f).transform);const y=(r.top+r.height/2-innerHeight/2)*parseFloat(f.dataset.s);f.style.transform=(base?base+' ':'')+'translateY('+y.toFixed(1)+'px)'})}addEventListener('scroll',par,{passive:true});par();
 </script>
 </body>
 </html>
