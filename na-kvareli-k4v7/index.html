@@ -85,10 +85,13 @@ section{padding:clamp(90px,13vw,220px) 0;position:relative}
 .sw figure:nth-child(even){margin-top:36px}
 .sw figure img{aspect-ratio:1;cursor:zoom-in}
 .fl{position:absolute;z-index:4;pointer-events:none;height:auto;width:auto;object-fit:contain;will-change:transform;filter:saturate(.9)}
+/* text always sits above the floating flowers, photos stay below them */
+.hero .sub,.head,.wrap .serif,.wrap p,.wrap h4,.lbl,.cap,.idx a,.zones,.facts b{position:relative;z-index:5}
 #lb{position:fixed;inset:0;background:rgba(251,251,248,.97);z-index:100;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:4vh}
 #lb.on{display:flex}#lb img{max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain}
 footer{padding:140px 0 50px;position:relative}
-@media(max-width:900px){.cols>*{grid-column:span 12!important}.days,.det,.facts{grid-template-columns:1fr 1fr}.day,.det div,.look,.g3>figure,.g4>figure,.sw figure{margin-top:0!important}.beats{grid-template-columns:1fr}.scene,.scene:nth-of-type(even){grid-template-columns:1fr}.scene>div:first-child{order:0!important}.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}.dress{grid-template-columns:1fr}.sw,.sw.f6{grid-template-columns:repeat(3,1fr)}.idx a{grid-template-columns:44px 1fr}.idx a span:last-child{display:none}.hero .sub{flex-direction:column;align-items:flex-start}.fl{transform:scale(.6)}}
+@media(max-width:900px){.cols>*{grid-column:span 12!important}.days,.det,.facts{grid-template-columns:1fr 1fr}.day,.det div,.look,.g3>figure,.g4>figure,.sw figure{margin-top:0!important}.beats{grid-template-columns:1fr}.scene,.scene:nth-of-type(even){grid-template-columns:1fr}.scene>div:first-child{order:0!important}.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}.dress{grid-template-columns:1fr}.sw,.sw.f6{grid-template-columns:repeat(3,1fr)}.idx a{grid-template-columns:44px 1fr}.idx a span:last-child{display:none}.hero .sub{flex-direction:column;align-items:flex-start}}
+@media(max-width:900px){.fl{width:96px!important;opacity:.8}.fl[style*="left:"]{left:-66px!important}}
 </style>
 </head>
 <body>
