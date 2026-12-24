@@ -95,6 +95,20 @@ section{padding:clamp(90px,13vw,220px) 0;position:relative}
 footer{padding:140px 0 50px;position:relative}
 @media(max-width:900px){.cols>*{grid-column:span 12!important}.days,.det,.facts{grid-template-columns:1fr 1fr}.day,.det div,.look,.g3>figure,.g4>figure,.sw figure{margin-top:0!important}.beats{grid-template-columns:1fr}.scene,.scene:nth-of-type(even){grid-template-columns:1fr}.scene>div:first-child{order:0!important}.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}.dress{grid-template-columns:1fr}.sw,.sw.f6{grid-template-columns:repeat(3,1fr)}.idx a{grid-template-columns:44px 1fr}.idx a span:last-child{display:none}.hero .sub{flex-direction:column;align-items:flex-start}}
 @media(max-width:900px){.fl{width:96px!important;opacity:.8}.fl[style*="left:"]{left:-66px!important}.elhead{flex-wrap:wrap}.elsym{height:120px!important}.daysym{height:90px!important}}
+/* first dance scene */
+section,footer{overflow-x:clip}
+#dance{padding:0;margin:clamp(200px,17vw,280px) 0 clamp(230px,20vw,320px)}
+.stage{position:relative;height:calc(100vh - 56px);min-height:640px;color:#fff}
+.shot{position:absolute;inset:0;overflow:hidden;background:#060806}
+.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,6,.92) 0,rgba(6,8,6,.74) 22%,rgba(6,8,6,0) 46%),linear-gradient(to bottom,rgba(6,8,6,.5),rgba(6,8,6,0) 20%)}
+.stage .over{height:100%;display:flex;flex-direction:column;padding-top:28px;padding-bottom:84px}
+.stage .ttl{margin-left:auto;width:min(38%,560px)}
+.stage .h2{font-size:clamp(48px,min(6.4vw,12vh),124px)}
+.stage .lead{margin-top:22px;font-size:clamp(18px,1.6vw,26px)}
+.stage .beats{grid-template-columns:repeat(4,1fr);margin-top:auto}
+.stage .beat p{font-size:clamp(16px,1.3vw,21px);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.stage .fl{left:var(--x);width:var(--w)}
+@media(max-width:900px){#dance{margin:150px 0 170px}.stage .head .lbl,.stage .head{font-size:9.5px;gap:10px}.stage{height:auto;min-height:calc(100vh - 56px)}.shot img{object-position:43% 50%;height:88%}.shot:after{background:linear-gradient(to top,rgb(6,8,6) 0,rgb(6,8,6) 13%,rgba(6,8,6,.8) 30%,rgba(6,8,6,0) 52%),linear-gradient(to bottom,rgba(6,8,6,.75),rgba(6,8,6,0) 38%)}.stage .over{min-height:calc(100vh - 56px);padding-top:20px;padding-bottom:64px}.stage .ttl{width:auto;margin-left:0}.stage .beats{grid-template-columns:1fr 1fr;gap:18px 16px;padding-top:33vh}.stage .fl{width:92px!important;opacity:1}.stage .fl[style*="top:"]{top:auto!important;bottom:calc(100% - 26px)!important}.stage .fl[style*="bottom:"]{bottom:auto!important;top:calc(100% - 44px)!important}.stage .fl.xs{display:none}}
 </style>
 </head>
 <body>
@@ -220,18 +234,27 @@ footer{padding:140px 0 50px;position:relative}
 </div></section>
 
 <!-- first dance -->
-<section id="dance"><div class="wrap">
-<div class="head lbl"><span>SC. 02 — Воздух / финал вечера</span><span class="mut">15.07.2027 · ночь</span></div>
-<div class="cols">
-<div class="c5"><p class="lbl mut">После ужина · у воды</p><h2 class="serif h2" style="margin-top:16px">Первый<br>танец<br><i>у воды</i></h2><p class="lead" style="margin-top:32px">Фортепиано, свет и салют над озером.</p></div>
-<div class="c7"><div class="beats" style="grid-template-columns:1fr 1fr;margin-top:0">
-<div class="beat"><span class="lbl mut">01</span><p>Ужин заканчивается. Гости выходят к воде - там в луче света их уже ждёт пианист.</p></div>
-<div class="beat"><span class="lbl mut">02</span><p>Вокруг светится лес, на воде мерцают огни. Гости рассаживаются.</p></div>
-<div class="beat"><span class="lbl mut">03</span><p>Николай и Анна танцуют в лучах света под живое фортепиано.</p></div>
-<div class="beat"><span class="lbl mut">04</span><p>На последних нотах над озером запускается салют.</p></div>
-</div></div></div>
-<div class="cols" style="margin-top:60px">
-<div style="grid-column:1/-1"><figure><div class="ph ar169"><img src="/na-kvareli-k4v7/img/first-dance.jpg" alt="Первый танец на сцене у воды: рояль, лучи света и салют над озером" loading="lazy"></div><figcaption class="cap">первый танец у воды · визуализация</figcaption></figure></div>
+<section id="dance"><div class="stage">
+<div class="shot"><img src="/na-kvareli-k4v7/img/first-dance.jpg" alt="Первый танец на сцене у воды: рояль, лучи света и салют над озером"></div>
+<img class="fl" src="/na-kvareli-k4v7/img/fl-gyps-solid.png" alt="" style="--x:-1%;--w:250px;top:-300px;transform:rotate(-6deg)" data-s="-0.03">
+<img class="fl xs" src="/na-kvareli-k4v7/img/fl-cosmos-solid.png" alt="" style="--x:12%;--w:165px;top:-262px" data-s="-0.05">
+<img class="fl" src="/na-kvareli-k4v7/img/fl-delph-solid.png" alt="" style="--x:90%;--w:130px;top:-345px;transform:rotate(5deg)" data-s="-0.04">
+<img class="fl" src="/na-kvareli-k4v7/img/fl-peony-solid.png" alt="" style="--x:1.5%;--w:200px;bottom:-180px" data-s="0.02">
+<img class="fl xs" src="/na-kvareli-k4v7/img/fl-parsley-solid.png" alt="" style="--x:17%;--w:215px;bottom:-285px" data-s="0.03">
+<img class="fl" src="/na-kvareli-k4v7/img/fl-chamomile-solid.png" alt="" style="--x:33%;--w:120px;bottom:-262px" data-s="0.02">
+<img class="fl xs" src="/na-kvareli-k4v7/img/fl-grass-solid.png" alt="" style="--x:45%;--w:165px;bottom:-315px;transform:rotate(4deg)" data-s="0.035">
+<img class="fl" src="/na-kvareli-k4v7/img/fl-cosmos-solid.png" alt="" style="--x:59%;--w:180px;bottom:-280px;transform:scaleX(-1)" data-s="0.025">
+<img class="fl xs" src="/na-kvareli-k4v7/img/fl-gyps-solid.png" alt="" style="--x:72%;--w:240px;bottom:-290px" data-s="0.03">
+<img class="fl" src="/na-kvareli-k4v7/img/fl-peony-solid.png" alt="" style="--x:88%;--w:190px;bottom:-172px;transform:scaleX(-1)" data-s="0.02">
+<div class="wrap over">
+<div class="head lbl"><span>SC. 02 — Воздух / финал вечера</span><span>15.07.2027 · визуализация</span></div>
+<div class="ttl"><h2 class="serif h2">Первый<br>танец<br><i>у воды</i></h2><p class="lead">Фортепиано, свет и салют над озером.</p></div>
+<div class="beats">
+<div class="beat"><span class="lbl">01</span><p>Ужин заканчивается. Гости выходят к воде - там в луче света их уже ждёт пианист.</p></div>
+<div class="beat"><span class="lbl">02</span><p>Вокруг светится лес, на воде мерцают огни. Гости рассаживаются.</p></div>
+<div class="beat"><span class="lbl">03</span><p>Николай и Анна танцуют в лучах света под живое фортепиано.</p></div>
+<div class="beat"><span class="lbl">04</span><p>На последних нотах над озером запускается салют.</p></div>
+</div>
 </div>
 </div></section>
 
